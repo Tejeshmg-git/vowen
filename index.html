@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vowen | Bespoke Calligraphy & Wedding Invitation Design</title>
+    <!-- SEO Requirements (PDF 1.1, Guidelines 7) -->
+    <meta name="description" content="Custom luxury wedding invitation suites and hand-lettered calligraphy for elegant, timeless celebrations.">
+    <meta name="keywords" content="wedding stationery, calligraphy, bespoke invitations, luxury wedding design, hand-lettering">
+    
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link id="theme-style" rel="stylesheet" href="assets/css/dark-mode.css" media="none">
+    <link id="rtl-style" rel="stylesheet" href="assets/css/rtl.css" media="none">
+    
+    <!-- Lucide Icons & Favicon (Per Guidelines 6) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23BFA37E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z'/><line x1='16' y1='8' x2='2' y2='22'/><line x1='17.5' y1='15' x2='9' y2='15'/></svg>">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        /* Isolated Centering for Home V1 Headers */
+        .text-center {
+            text-align: center;
+        }
+
+        /* Isolated Centering for CTA Section */
+        .align-center {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .align-center .hero__buttons {
+            justify-content: center;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header (Guidelines 2) -->
+    <header class="header" id="header">
+        <div class="container header__container">
+            <a href="index.html" class="logo">
+                <i data-lucide="feather" class="logo__icon"></i>
+                <span class="logo__text">VOWEN</span>
+            </a>
+            
+            <nav class="nav" id="nav-menu">
+                <ul class="nav__list">
+                    <li><a href="index.html" class="nav__link active">Home V1</a></li>
+                    <li><a href="home-v2.html" class="nav__link">Home V2</a></li>
+                    <li><a href="pages/about.html" class="nav__link">About</a></li>
+                    <li><a href="pages/services.html" class="nav__link">Services</a></li>
+                    <li><a href="pages/portfolio.html" class="nav__link">Portfolio</a></li>
+                    <li><a href="pages/pricing.html" class="nav__link">Pricing</a></li>
+                    <li><a href="pages/contact.html" class="nav__link">Contact</a></li>
+                </ul>
+
+                <!-- Mobile Actions (Hidden on Desktop) -->
+                <div class="nav__mobile-actions">
+                    <div class="nav__toggles" style="margin-bottom: var(--space-24);">
+                        <div class="theme-toggle" id="theme-toggle-mobile" title="Toggle Theme">
+                            <i data-lucide="moon"></i>
+                        </div>
+                        <div class="rtl-toggle" id="rtl-toggle-mobile" title="Toggle Direction">
+                            <i data-lucide="languages"></i>
+                        </div>
+                    </div>
+                    <a href="pages/signup.html" class="btn btn-primary">Book a Consult</a>
+                </div>
+            </nav>
+
+            <div class="header__actions">
+                <div class="header__desktop-actions">
+                    <div class="theme-toggle" id="theme-toggle" title="Toggle Theme">
+                        <i data-lucide="moon"></i>
+                    </div>
+                    <div class="rtl-toggle" id="rtl-toggle" title="Toggle Direction">
+                        <i data-lucide="languages"></i>
+                    </div>
+                    <a href="pages/signup.html" class="btn btn-primary">Book a Consult</a>
+                </div>
+                <div class="menu-btn" id="nav-toggle">
+                    <i data-lucide="menu"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section (Guidelines 5.3) -->
+        <section class="hero" id="home">
+            <div class="container grid hero__grid">
+                <div class="hero__content">
+                    <span class="section-subtitle">Exquisite Hand-Lettering</span>
+                    <h1 class="hero__title">Timeless Stationery for <span class="highlight-text">Your Story.</span></h1>
+                    <p class="hero__subtitle">Every stroke is a legacy in the making. We create custom luxury wedding suites that feel as tactile as they look.</p>
+                    <div class="hero__buttons">
+                        <a href="pages/portfolio.html" class="btn btn-primary">View Collection</a>
+                        <a href="pages/contact.html" class="btn btn-secondary">Inquire Now</a>
+                    </div>
+                    
+                    <!-- Artisan Markers (Added for content density) -->
+                    <div class="hero__markers">
+                        <div class="marker">
+                            <i data-lucide="feather"></i>
+                            <span>Bespoke Design</span>
+                        </div>
+                        <div class="marker">
+                            <i data-lucide="scroll"></i>
+                            <span>Artisanal Paper</span>
+                        </div>
+                        <div class="marker">
+                            <i data-lucide="globe"></i>
+                            <span>Global Shipping</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero__image">
+                    <img src="assets/images/home-v1/herosection-image.jpg" alt="Luxury Wedding Stationery" class="hero__img">
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: Artisan Services (Guideline 7) -->
+        <section class="services section-padding" id="services">
+            <div class="container">
+                <div class="text-center" style="margin-bottom: var(--space-64);">
+                    <span class="section-subtitle">Our Expertise</span>
+                    <h2 class="section-title">The Art of the Invitation</h2>
+                </div>
+                
+                <div class="grid services__grid">
+                    <div class="service-card text-center">
+                        <img src="assets/images/home-v1/Bespoke Suites.jpg" alt="Bespoke Wedding Invitation Suites" class="service__img">
+                        <h3>Bespoke Suites</h3>
+                        <p>Fully custom, end-to-end design starting from a blank page to reflect your unique wedding vision.</p>
+                    </div>
+                    <div class="service-card text-center">
+                        <img src="assets/images/home-v1/Semi-Custom Collection.jpg" alt="Semi-Custom Wedding Invitation Collection" class="service__img">
+                        <h3>Semi-Custom Collection</h3>
+                        <p>Timeless designs from our existing portfolio, curated with your choice of paper and calligraphy style.</p>
+                    </div>
+                    <div class="service-card text-center">
+                        <img src="assets/images/home-v1/Day-of Details.jpg" alt="Hand-Lettered Reception Details" class="service__img">
+                        <h3>Day-of Details</h3>
+                        <p>Hand-lettered place cards, menus, and signage that elevate your reception's tactile experience.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Featured Portfolio (Conditional Page Link) -->
+        <section class="portfolio section-padding" id="portfolio">
+            <div class="container">
+                <div class="flex-between" style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: var(--space-64);">
+                    <div>
+                        <span class="section-subtitle">Portfolio</span>
+                        <h2 class="section-title">A Gallery of Strokes</h2>
+                    </div>
+                </div>
+                
+                <div class="portfolio__masonry">
+                    <div class="portfolio__item portfolio__item--large">
+                        <img src="assets/images/home-v1/Gallery-img-01.jpg" alt="Invitation Detail" class="portfolio__img">
+                    </div>
+                    <div class="portfolio__item portfolio__item--small">
+                        <img src="assets/images/home-v1/Gallery-img-02.jpg" alt="Calligraphy Address" class="portfolio__img">
+                    </div>
+                    <div class="portfolio__item portfolio__item--small">
+                        <img src="assets/images/home-v1/Gallery-img-03.jpg" alt="Vellum Overlay" class="portfolio__img">
+                    </div>
+                    <div class="portfolio__item portfolio__item--wide">
+                        <img src="assets/images/home-v1/Gallery-img-04.jpg" alt="Wedding Suite Spread" class="portfolio__img">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: The Process -->
+        <section class="process section-padding" id="process" style="background-color: var(--bg-paper);">
+            <div class="container container--narrow">
+                <div class="text-center" style="margin-bottom: var(--space-64);">
+                    <span class="section-subtitle">The Journey</span>
+                    <h2 class="section-title">How We Create Together</h2>
+                </div>
+                
+                <div class="process__list">
+                    <div class="process__step">
+                        <span class="process__number">01.</span>
+                        <div class="process__text">
+                            <h3>Discovery & Consultation</h3>
+                            <p>We discuss your wedding vision, colors, and the atmosphere you want to set for your guests.</p>
+                        </div>
+                    </div>
+                    <div class="process__step">
+                        <span class="process__number">02.</span>
+                        <div class="process__text">
+                            <h3>Design & Calligraphy</h3>
+                            <p>Hand-sketching concepts and lettering options until the typography feels like your relationship.</p>
+                        </div>
+                    </div>
+                    <div class="process__step">
+                        <span class="process__number">03.</span>
+                        <div class="process__text">
+                            <h3>Refinement & Production</h3>
+                            <p>Selecting premium papers, wax seals, and ink colors for the final artisanal assembly.</p>
+                        </div>
+                    </div>
+                    <div class="process__step">
+                        <span class="process__number">04.</span>
+                        <div class="process__text">
+                            <h3>White-Glove Delivery</h3>
+                            <p>Your suites are carefully packaged and sent to you, ready to enchant your guests.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Investment/Pricing (Guidelines 9) -->
+        <section class="pricing section-padding" id="pricing">
+            <div class="container">
+                <div class="text-center" style="margin-bottom: var(--space-64);">
+                    <span class="section-subtitle">Investment</span>
+                    <h2 class="section-title">Transparent Collections</h2>
+                </div>
+                
+                <div class="grid pricing__grid">
+                    <!-- Standard (Secondary) -->
+                    <div class="pricing-card">
+                        <div class="pricing-header">
+                            <h3>Simple Suite</h3>
+                            <div class="price">From $1,200</div>
+                        </div>
+                        <ul class="pricing-features">
+                            <li>2-Piece Invitation Set</li>
+                            <li>Standard Lettering</li>
+                            <li>Premium Cotton Paper</li>
+                            <li>Main Envelope Only</li>
+                        </ul>
+                        <a href="pages/signup.html" class="btn btn-secondary">Book a Consult</a>
+                    </div>
+                    
+                    <!-- Popular (Primary - Guideline 9.1) -->
+                    <div class="pricing-card pricing-card--featured">
+                        <div class="pricing-label">Most Popular</div>
+                        <div class="pricing-header">
+                            <h3>The Signature</h3>
+                            <div class="price">From $2,800</div>
+                        </div>
+                        <ul class="pricing-features">
+                            <li>4-Piece Luxury Set</li>
+                            <li>Custom Hand-Lettering</li>
+                            <li>Letterpress or Foil Finish</li>
+                            <li>Lined Envelopes</li>
+                            <li>Wax Seal Inclusion</li>
+                        </ul>
+                        <a href="pages/signup.html" class="btn btn-primary">Book a Consult</a>
+                    </div>
+                    
+                    <!-- Bespoke (Secondary) -->
+                    <div class="pricing-card">
+                        <div class="pricing-header">
+                            <h3>Avenue Bespoke</h3>
+                            <div class="price">From $5,000</div>
+                        </div>
+                        <ul class="pricing-features">
+                            <li>Fully Custom Artwork</li>
+                            <li>Unlimited In-Person Edits</li>
+                            <li>Hand-Painted Details</li>
+                            <li>Custom Enclosure Box</li>
+                            <li>Priority Production</li>
+                        </ul>
+                        <a href="pages/signup.html" class="btn btn-secondary">Book a Consult</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Testimonials -->
+        <section class="testimonials section-padding" style="background-color: var(--secondary); color: var(--white);">
+            <div class="container text-center">
+                <div class="quote-icon" style="margin-bottom: var(--space-32);">
+                    <i data-lucide="quote" size="48" color="var(--primary)"></i>
+                </div>
+                <blockquote class="testimonial">
+                    <p class="testimonial__text">"The invitations were more than just paper; they were the first glimpse our guests had into the world we were creating. Vowen's calligraphy is simply hypnotic."</p>
+                    <footer class="testimonial__author">— Elena & Julian, Villa d'Este Wedding</footer>
+                </blockquote>
+            </div>
+        </section>
+
+        <!-- Section 6: Final Inquiry CTA (Guideline 4.3) -->
+        <section class="cta-section section-padding" id="cta">
+            <div class="container">
+                <div class="align-center">
+                    <h2 class="section-title">Let's Write Your Story.</h2>
+                    <p style="max-width: 600px; margin-bottom: var(--space-48);">Inquire now to reserve your date for next season. We offer limited commissions per month to ensure artisanal quality.</p>
+                    <div class="hero__buttons">
+                        <a href="pages/contact.html" class="btn btn-primary">Request a Quote</a>
+                        <a href="pages/portfolio.html" class="btn btn-secondary">Browse Work</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__grid">
+                <!-- Column 1: Brand -->
+                <div class="footer__column-brand">
+                    <a href="index.html" class="logo" style="margin-bottom: 0;">
+                        <i data-lucide="feather" class="logo__icon"></i>
+                        <span class="logo__text">VOWEN</span>
+                    </a>
+                    <p class="footer__brand-text">Artisanal calligraphy and bespoke invitation suites for the modern classic celebration.</p>
+                    <div class="footer__socials">
+                        <a href="#" class="footer__social-link" aria-label="Instagram">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
+                        </a>
+                        <a href="#" class="footer__social-link" aria-label="Facebook">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                        </a>
+                        <a href="#" class="footer__social-link" aria-label="LinkedIn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                        </a>
+                        <a href="#" class="footer__social-link" aria-label="YouTube">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"></path><path d="m10 15 5-3-5-3z"></path></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Column 2: Explore -->
+                <div class="footer__column-explore">
+                    <h4 class="footer__column-title">Explore</h4>
+                    <ul class="footer__list">
+                        <li><a href="index.html" class="footer__link">Home V1</a></li>
+                        <li><a href="home-v2.html" class="footer__link">Home V2</a></li>
+                        <li><a href="pages/portfolio.html" class="footer__link">Portfolio</a></li>
+                        <li><a href="pages/pricing.html" class="footer__link">Pricing</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Company -->
+                <div class="footer__column-company">
+                    <h4 class="footer__column-title">Company</h4>
+                    <ul class="footer__list">
+                        <li><a href="pages/about.html" class="footer__link">About</a></li>
+                        <li><a href="pages/contact.html" class="footer__link">Contact</a></li>
+                        <li><a href="pages/services.html" class="footer__link">Services</a></li>
+                        <li><a href="pages/404.html" class="footer__link">404 Error</a></li>
+                        <li><a href="pages/coming-soon.html" class="footer__link">Coming Soon</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Newsletter -->
+                <div class="footer__column-newsletter">
+                    <h4 class="footer__column-title">Stay Updated</h4>
+                    <p class="footer__newsletter-subtitle">Join our private studio journal.</p>
+                    <form class="footer__subscribe-group">
+                        <input type="email" class="footer__input" placeholder="Email address" required>
+                        <button type="submit" class="footer__subscribe-btn">Subscribe</button>
+                    </form>
+                    <span class="footer__spam-note">✦ No spam. Strictly artisanal inspiration.</span>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="footer__bottom">
+                <p class="footer__copy">&copy; 2026 Vowen Design. All rights reserved.</p>
+                <div class="footer__legal">
+                    <a href="#" class="footer__legal-link">Privacy</a>
+                    <a href="#" class="footer__legal-link">Terms</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

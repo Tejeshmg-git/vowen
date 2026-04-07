@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investment & Collections | Vowen Calligraphy</title>
+    <!-- SEO Requirements (PDF 1.1, Guidelines 7) -->
+    <meta name="description" content="Explore the pricing and investment collections of Vowen. From signature invitation suites to heirloom calligraphy commissions, discover the value of artisanal craft.">
+    
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link id="theme-style" rel="stylesheet" href="../assets/css/dark-mode.css" media="none">
+    <link id="rtl-style" rel="stylesheet" href="../assets/css/rtl.css" media="none">
+    
+    <!-- Lucide Icons & Favicon (Per Guidelines 6) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23BFA37E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z'/><line x1='16' y1='8' x2='2' y2='22'/><line x1='17.5' y1='15' x2='9' y2='15'/></svg>">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .pricing-placeholder {
+            background-color: var(--bg-paper);
+            border: 1px dashed var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-soft);
+            font-family: var(--font-heading);
+            font-style: italic;
+            text-align: center;
+            border-radius: var(--radius-small, 4px);
+        }
+
+        .pricing-card-v3 {
+            background: var(--bg-light);
+            padding: var(--space-48) var(--space-32);
+            border-radius: var(--radius);
+            border: 1px solid var(--glass-border);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .pricing-card-v3:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .pricing-card-v3.featured {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--primary);
+            transform: scale(1.05);
+            z-index: 2;
+        }
+
+        .pricing-card-v3.featured h3, 
+        .pricing-card-v3.featured .price {
+            color: white;
+        }
+
+        .pricing-card-v3.featured .package-feature i {
+            color: var(--primary);
+        }
+
+        .price-value {
+            font-size: 3rem;
+            font-family: var(--font-heading);
+            margin-bottom: var(--space-8);
+            display: block;
+        }
+
+        .price-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--primary);
+            margin-bottom: var(--space-32);
+            display: block;
+        }
+
+        .package-features {
+            list-style: none;
+            margin-bottom: var(--space-48);
+            flex-grow: 1;
+        }
+
+        .package-feature {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-16);
+            margin-bottom: var(--space-16);
+            font-size: 0.9375rem;
+            color: var(--text-soft);
+        }
+
+        .featured .package-feature {
+            color: rgba(255,255,255,0.8);
+        }
+
+        .package-feature i {
+            color: var(--primary);
+            margin-top: 4px;
+        }
+
+        .item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: var(--space-16);
+            padding-bottom: var(--space-16);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .item-name {
+            font-family: var(--font-heading);
+            font-style: italic;
+            font-size: 1.25rem;
+        }
+
+        .item-price {
+            font-family: var(--font-body);
+            font-size: 0.875rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Pricing Grid Responsiveness */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-32);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        @media screen and (min-width: 1024px) {
+            .pricing-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: var(--space-24);
+                max-width: 100%;
+            }
+            
+            .pricing-card-v3.featured {
+                transform: scale(1.05);
+            }
+        }
+
+        @media screen and (min-width: 1280px) {
+            .pricing-grid {
+                gap: var(--space-48);
+            }
+        }
+
+        /* Prevent scale issues on tablet */
+        @media screen and (max-width: 1023px) {
+            .pricing-card-v3.featured {
+                transform: scale(1);
+                border-width: 2px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header (Standardized Pages V1) -->
+    <header class="header header--light-nav" id="header">
+        <div class="container header__container">
+            <a href="../index.html" class="logo">
+                <i data-lucide="feather" class="logo__icon"></i>
+                <span class="logo__text">VOWEN</span>
+            </a>
+            
+            <nav class="nav" id="nav-menu">
+                <ul class="nav__list">
+                    <li><a href="../index.html" class="nav__link">Home V1</a></li>
+                    <li><a href="../home-v2.html" class="nav__link">Home V2</a></li>
+                    <li><a href="about.html" class="nav__link">About</a></li>
+                    <li><a href="services.html" class="nav__link">Services</a></li>
+                    <li><a href="portfolio.html" class="nav__link">Portfolio</a></li>
+                    <li><a href="pricing.html" class="nav__link active">Pricing</a></li>
+                    <li><a href="contact.html" class="nav__link">Contact</a></li>
+                </ul>
+
+                <div class="nav__mobile-actions">
+                    <div class="nav__toggles" style="margin-bottom: var(--space-24);">
+                        <div class="theme-toggle" id="theme-toggle-mobile" title="Toggle Theme">
+                            <i data-lucide="moon"></i>
+                        </div>
+                        <div class="rtl-toggle" id="rtl-toggle-mobile" title="Toggle Direction">
+                            <i data-lucide="languages"></i>
+                        </div>
+                    </div>
+                    <a href="signup.html" class="btn btn-primary">Book a Consult</a>
+                </div>
+            </nav>
+
+            <div class="header__actions">
+                <div class="header__desktop-actions">
+                    <div class="theme-toggle" id="theme-toggle" title="Toggle Theme">
+                        <i data-lucide="moon"></i>
+                    </div>
+                    <div class="rtl-toggle" id="rtl-toggle" title="Toggle Direction">
+                        <i data-lucide="languages"></i>
+                    </div>
+                    <a href="signup.html" class="btn btn-primary">Book a Consult</a>
+                </div>
+                <div class="menu-btn" id="nav-toggle">
+                    <i data-lucide="menu"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero section-padding" style="background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('../assets/images/pricing/herosection-img.jpg'); background-size: cover; background-position: center; background-attachment: fixed; min-height: 60vh; display: flex; align-items: center; color: white;">
+            <div class="container">
+                <div class="text-center" style="max-width: 800px; margin: 0 auto;">
+                    <span class="section-subtitle" style="color: var(--primary); text-align: center;">Investment</span>
+                    <h1 class="hero__title" style="color: white; font-style: italic; text-align: center;">The Worth of Heritage</h1>
+                    <p class="hero__subtitle" style="color: rgba(255,255,255,0.8); max-width: 600px; margin: 0 auto; text-align: center;">Bespoke artistry crafted for life’s most significant chapters. Every stroke is an investment in a lasting legacy.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 01. The Value of Time (Editorial Intro) -->
+        <section class="section-padding">
+            <div class="container">
+                <div class="grid grid-2col-desktop" style="align-items: center;">
+                    <div>
+                        <span class="section-subtitle">Defining Quality</span>
+                        <h2 class="section-title">Beyond the Printed Page</h2>
+                        <p style="color: var(--text-soft); line-height: 1.8; margin-bottom: var(--space-24);">At Vowen, we believe stationery is the first tactile chapter of your story. Our pricing reflects the thousands of hours spent mastering specific nib angles, the slow curation of archival materials, and the manual precision required to hand-mix every ounce of ink.</p>
+                        <p style="color: var(--text-soft); line-height: 1.8;">When you commission our studio, you aren't just ordering paper; you are preserving a moment in time through the highest form of artisanal respect.</p>
+                    </div>
+                    <div>
+                        <img src="../assets/images/pricing/The Artisan at Work.jpg" alt="The Artisan at Work" style="width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: var(--radius);">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 02. The Signature Collections (Tiered Packages) -->
+        <section class="section-padding" style="background-color: var(--bg-light);">
+            <div class="container">
+                <div class="text-center" style="margin-bottom: var(--space-64);">
+                    <span class="section-subtitle">Curated Suites</span>
+                    <h2 class="section-title" style="text-align: center;">Investment Collections</h2>
+                </div>
+                
+                <div class="grid pricing-grid" style="align-items: stretch;">
+                    <!-- Collection 1 -->
+                    <div class="pricing-card-v3">
+                        <span class="price-value">$1,800+</span>
+                        <span class="price-label">The Essential Script</span>
+                        <ul class="package-features">
+                            <li class="package-feature"><i data-lucide="check"></i> <span>Main Invitation & Envelope</span></li>
+                            <li class="package-feature"><i data-lucide="check"></i> <span>Digital RSVP Service</span></li>
+                            <li class="package-feature"><i data-lucide="check"></i> <span>Custom Ink Color Mixing</span></li>
+                            <li class="package-feature"><i data-lucide="check"></i> <span>Single Round of Revisions</span></li>
+                        </ul>
+                        <a href="contact.html" class="btn btn-secondary">Inquire Now</a>
+                    </div>
+                    
+                    <!-- Collection 2 (Featured) -->
+                    <div class="pricing-card-v3 featured">
+                        <span class="price-value">$3,500+</span>
+                        <span class="price-label">The Studio Signature</span>
+                        <ul class="package-features">
+                            <li class="package-feature"><i data-lucide="check"></i> <span>Full 4-Piece Suite on 600gsm Paper</span></li>
+                            <li class="package-feature"><i data-lucide="check"></i> <span>Custom Monogram Design</span></li>
+                            <li class="package-feature"><i data-lucide="check"></i> <span>Hand-Lettered Envelopes (Addressing)</span></li>
+                            <li class="package-feature"><i data-lucide="check"></i> <span>Traditional Wax Seal Suite</span></li>
+                            <li class="package-feature"><i data-lucide="check"></i> <span>Two Rounds of Revisions</span></li>
+                        </ul>
+                        <a href="contact.html" class="btn btn-primary" style="background: white; color: var(--secondary);">Recommended Selection</a>
+                    </div>
+                    
+                    <!-- Collection 3 -->
+                    <div class="pricing-card-v3">
+                        <span class="price-value">$6,000+</span>
+                        <span class="price-label">The Archive Heirloom</span>
+                        <ul class="package-features">
+                            <li class="package-feature"><i data-lucide="check"></i> <span>Bespoke Hand-Painted Details</span></li>
+                            <li class="package-feature"><i data-lucide="check"></i> <span>Gilded 24k Gold Edging</span></li>
+                            <li class="package-feature"><i data-lucide="check"></i> <span>Imported Italian Handmade Paper</span></li>
+                            <li class="package-feature"><i data-lucide="check"></i> <span>Silk Ribbon & Archival Box</span></li>
+                            <li class="package-feature"><i data-lucide="check"></i> <span>Unlimited Design Consultation</span></li>
+                        </ul>
+                        <a href="contact.html" class="btn btn-secondary">Inquire Now</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 03. Artisan Additions (A La Carte Menu) -->
+        <section class="section-padding">
+            <div class="container">
+                <div class="text-center" style="margin-bottom: var(--space-64);">
+                    <span class="section-subtitle">Extending the Script</span>
+                    <h2 class="section-title" style="text-align: center;">Artisan Add-ons</h2>
+                </div>
+                
+                <div class="grid grid-2col-desktop" style="gap: var(--space-64);">
+                    <div class="menu-column">
+                        <div class="item-row">
+                            <span class="item-name">Custom Menus</span>
+                            <span class="item-price">from $8.00</span>
+                        </div>
+                        <div class="item-row">
+                            <span class="item-name">Hand-Lettered Place Cards</span>
+                            <span class="item-price">from $5.50</span>
+                        </div>
+                        <div class="item-row">
+                            <span class="item-name">Vow Books (Pair)</span>
+                            <span class="item-price">from $180</span>
+                        </div>
+                        <div class="item-row">
+                            <span class="item-name">Seating Chart (Commission)</span>
+                            <span class="item-price">from $450</span>
+                        </div>
+                    </div>
+                    <div class="menu-column">
+                        <div class="item-row">
+                            <span class="item-name">Custom Map Illustration</span>
+                            <span class="item-price">from $350</span>
+                        </div>
+                        <div class="item-row">
+                            <span class="item-name">Envelope Liners (Custom)</span>
+                            <span class="item-price">from $3.50</span>
+                        </div>
+                        <div class="item-row">
+                            <span class="item-name">Belly Bands (Vellum/Paper)</span>
+                            <span class="item-price">from $2.00</span>
+                        </div>
+                        <div class="item-row">
+                            <span class="item-name">Individual Poetry Piece</span>
+                            <span class="item-price">from $200</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04. Premium Embellishments (Upgrade Gallery) -->
+        <section class="section-padding" style="background-color: var(--secondary); color: white;">
+            <div class="container">
+                <div class="text-center" style="margin-bottom: var(--space-64);">
+                    <span class="section-subtitle" style="color: var(--primary);">Elevated Finishes</span>
+                    <h2 class="section-title" style="color: white; text-align: center;">Premium Details</h2>
+                </div>
+                <div class="grid grid-3col-desktop">
+                    <div class="embellish-card">
+                        <img src="../assets/images/pricing/Gold Leafing.jpg" alt="Gold Leafing" style="width: 100%; aspect-ratio: 1/1; object-fit: cover; margin-bottom: var(--space-24); border-radius: var(--radius-small);">
+                        <h3 style="color: white; text-align: center;">Gold Leaf Edges</h3>
+                        <p style="text-align: center; font-size: 0.875rem; opacity: 0.7; margin-top: 8px;">Hand-applied 24k brilliance.</p>
+                    </div>
+                    <div class="embellish-card">
+                        <img src="../assets/images/pricing/Custom Wax Seal.jpg" alt="Custom Wax Seal" style="width: 100%; aspect-ratio: 1/1; object-fit: cover; margin-bottom: var(--space-24); border-radius: var(--radius-small);">
+                        <h3 style="color: white; text-align: center;">Custom Crest Seals</h3>
+                        <p style="text-align: center; font-size: 0.875rem; opacity: 0.7; margin-top: 8px;">Bespoke engravings for your suite.</p>
+                    </div>
+                    <div class="embellish-card">
+                        <img src="../assets/images/pricing/Silk Ribbons.jpg" alt="Silk Ribbons" style="width: 100%; aspect-ratio: 1/1; object-fit: cover; margin-bottom: var(--space-24); border-radius: var(--radius-small);">
+                        <h3 style="color: white; text-align: center;">Plant-Dyed Silks</h3>
+                        <p style="text-align: center; font-size: 0.875rem; opacity: 0.7; margin-top: 8px;">Hand-frayed or tailored binding.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 05. Investment FAQ (Guidelines & Terms) -->
+        <section class="section-padding">
+            <div class="container">
+                <div class="text-center" style="margin-bottom: var(--space-80);">
+                    <span class="section-subtitle">Common Questions</span>
+                    <h2 class="section-title" style="text-align: center;">Service Guidelines</h2>
+                </div>
+                
+                <div class="grid grid-2col-desktop">
+                    <div style="margin-bottom: var(--space-48);">
+                        <h3 style="margin-bottom: var(--space-16);">What is your typical lead time?</h3>
+                        <p style="color: var(--text-soft);">For full wedding suites, we recommend booking 6-9 months in advance. The design and production process typically takes 8-12 weeks.</p>
+                    </div>
+                    <div style="margin-bottom: var(--space-48);">
+                        <h3 style="margin-bottom: var(--space-16);">Do you have a minimum order?</h3>
+                        <p style="color: var(--text-soft);">Yes, our custom suites begin at a flat minimum and typically serve celebrations of 30+ invitations. Commissions for individual pieces have no minimum.</p>
+                    </div>
+                    <div style="margin-bottom: var(--space-48);">
+                        <h3 style="margin-bottom: var(--space-16);">How do payments work?</h3>
+                        <p style="color: var(--text-soft);">A 50% non-refundable deposit is required to secure your date in the studio calendar. The remaining balance is due prior to final production.</p>
+                    </div>
+                    <div style="margin-bottom: var(--space-48);">
+                        <h3 style="margin-bottom: var(--space-16);">Do you ship internationally?</h3>
+                        <p style="color: var(--text-soft);">Absolutely. We use archival-secure shipping methods to ensure your work arrive safely, regardless of where your celebration takes place.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 06. Secure Your Commission (Strategic CTA) -->
+        <section class="section-padding" style="background-color: var(--secondary); color: white; border-top: none;">
+            <div class="container text-center" style="max-width: 800px;">
+                <span class="section-subtitle" style="color: var(--primary);">Exclusive Availability</span>
+                <h2 class="section-title" style="color: white; text-align: center; margin-bottom: var(--space-24);">Secure Your Date</h2>
+                <p style="color: rgba(255,255,255,0.7); margin-bottom: var(--space-48); max-width: 600px; margin-left: auto; margin-right: auto; text-align: center;">Our studio is intentionally small. We accept only a limited number of commissions each season to ensure every project receives our full artisanal focus.</p>
+                <div class="hero__buttons" style="justify-content: center; display: flex; gap: var(--space-24); flex-wrap: wrap;">
+                    <a href="contact.html" class="btn btn-primary">Reserve the Studio</a>
+                    <a href="contact.html#calendar" class="btn btn-secondary" style="border-color: rgba(255,255,255,0.3); color: white;">Check Calendar</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__grid">
+                <!-- Column 1: Brand -->
+                <div class="footer__column-brand">
+                    <a href="../index.html" class="logo" style="margin-bottom: 0;">
+                        <i data-lucide="feather" class="logo__icon"></i>
+                        <span class="logo__text">VOWEN</span>
+                    </a>
+                    <p class="footer__brand-text">Artisanal calligraphy and bespoke invitation suites for the modern classic celebration.</p>
+                    <div class="footer__socials">
+                        <a href="#" class="footer__social-link" aria-label="Instagram">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
+                        </a>
+                        <a href="#" class="footer__social-link" aria-label="Facebook">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                        </a>
+                        <a href="#" class="footer__social-link" aria-label="LinkedIn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                        </a>
+                        <a href="#" class="footer__social-link" aria-label="YouTube">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"></path><path d="m10 15 5-3-5-3z"></path></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Column 2: Explore -->
+                <div class="footer__column-explore">
+                    <h4 class="footer__column-title">Explore</h4>
+                    <ul class="footer__list">
+                        <li><a href="../index.html" class="footer__link">Home V1</a></li>
+                        <li><a href="../home-v2.html" class="footer__link">Home V2</a></li>
+                        <li><a href="portfolio.html" class="footer__link">Portfolio</a></li>
+                        <li><a href="pricing.html" class="footer__link">Pricing</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Company -->
+                <div class="footer__column-company">
+                    <h4 class="footer__column-title">Company</h4>
+                    <ul class="footer__list">
+                        <li><a href="about.html" class="footer__link">About</a></li>
+                        <li><a href="contact.html" class="footer__link">Contact</a></li>
+                        <li><a href="services.html" class="footer__link">Services</a></li>
+                        <li><a href="404.html" class="footer__link">404 Error</a></li>
+                        <li><a href="coming-soon.html" class="footer__link">Coming Soon</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Newsletter -->
+                <div class="footer__column-newsletter">
+                    <h4 class="footer__column-title">Stay Updated</h4>
+                    <p class="footer__newsletter-subtitle">Join our private studio journal.</p>
+                    <form class="footer__subscribe-group">
+                        <input type="email" class="footer__input" placeholder="Email address" required>
+                        <button type="submit" class="footer__subscribe-btn">Subscribe</button>
+                    </form>
+                    <span class="footer__spam-note">✦ No spam. Strictly artisanal inspiration.</span>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="footer__bottom">
+                <p class="footer__copy">&copy; 2026 Vowen Design. All rights reserved.</p>
+                <div class="footer__legal">
+                    <a href="#" class="footer__legal-link">Privacy</a>
+                    <a href="#" class="footer__legal-link">Terms</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../assets/js/main.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+/* 
+    VOWEN – RTL OVERRIDES
+    Mirroring for Arabic/Hebrew script calligraphy.
+*/
+
+[dir="rtl"] {
+    text-align: right;
+    direction: rtl;
+}
+
+[dir="rtl"] body {
+    font-family: 'Cormorant Garamond', serif, 'Simplified Arabic'; /* Suggesting a readable fallback if needed */
+}
+
+/* Header & Nav */
+[dir="rtl"] .logo {
+    letter-spacing: 0.05em;
+}
+
+[dir="rtl"] .nav__list {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .header__actions {
+    flex-direction: row-reverse;
+}
+
+/* Hero Section */
+[dir="rtl"] .hero__grid {
+    grid-template-columns: 1fr 1fr;
+    text-align: right;
+}
+
+[dir="rtl"] .hero__buttons {
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+}
+
+/* Services & Cards */
+[dir="rtl"] .service-card {
+    text-align: right;
+}
+
+[dir="rtl"] .process__step {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .pricing-card {
+    text-align: right;
+}
+
+[dir="rtl"] .testimonial {
+    text-align: center; /* Testimonials often stay centered */
+}
+
+[dir="rtl"] .social-links {
+    flex-direction: row-reverse;
+}
+
+/* Form inputs & general text */
+[dir="rtl"] .btn {
+    letter-spacing: 0; /* Some RTL fonts don't handle letter-spacing well */
+}

@@ -1,0 +1,131 @@
+/* 
+    VOWEN – DARK MODE STYLES
+    Inkwell Palette
+*/
+
+:root {
+    --primary: #C5A059; /* Brighter gold for dark background */
+    --bg-light: #121212; /* Inkwell Black */
+    --bg-paper: #1A1A1A; /* Dark Grey cards */
+    --text-main: #FAF9F6; /* Bone text */
+    --text-soft: #BBBBBB;
+    --glass-border: rgba(197, 160, 89, 0.2);
+}
+
+body.dark-theme {
+    background-color: var(--bg-light);
+    color: var(--text-main);
+}
+
+body.dark-theme h1, 
+body.dark-theme h2, 
+body.dark-theme h3, 
+body.dark-theme h4 {
+    color: var(--text-main);
+}
+
+body.dark-theme .header.scrolled {
+    background-color: var(--bg-paper);
+}
+
+body.dark-theme .logo {
+    color: var(--primary);
+}
+
+body.dark-theme .btn-secondary {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+body.dark-theme .btn-secondary:hover {
+    background-color: var(--primary);
+    color: var(--bg-light);
+}
+
+body.dark-theme .pricing-card--featured {
+    background-color: #222;
+    border-color: var(--primary);
+}
+
+body.dark-theme .image-placeholder {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+body.dark-theme .footer {
+    background: #000;
+}
+
+body.dark-theme .footer__link,
+body.dark-theme .footer__copy,
+body.dark-theme .footer__legal-link,
+body.dark-theme .footer__brand-text,
+body.dark-theme .footer__newsletter-subtitle {
+    color: var(--text-main);
+    opacity: 0.8;
+}
+
+body.dark-theme .footer__link:hover {
+    color: var(--primary);
+    opacity: 1;
+}
+
+body.dark-theme .footer__subscribe-group {
+    background: transparent;
+    border: none;
+}
+
+body.dark-theme .footer__input {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--glass-border);
+    color: var(--text-main);
+}
+
+body.dark-theme .footer__social-link {
+    color: var(--text-main);
+}
+
+@media (min-width: 1024px) {
+    body.dark-theme .footer__subscribe-group {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--glass-border);
+    }
+    
+    body.dark-theme .footer__input {
+        background: transparent;
+        border: none;
+    }
+}
+
+/* Home V2 Dark Overrides */
+body.dark-theme .story-v2, 
+body.dark-theme .collection-v2,
+body.dark-theme .journey-v2,
+body.dark-theme .crafts-v2,
+body.dark-theme .pricing-v2,
+body.dark-theme .faq-v2 {
+    background-color: var(--bg-light);
+}
+
+body.dark-theme .craft-row__image,
+body.dark-theme .pricing-card-v2,
+body.dark-theme .collection-item {
+    background-color: var(--bg-paper);
+    border-color: var(--glass-border);
+}
+
+body.dark-theme .journey-card {
+    background-color: transparent; /* Seamless blend with page BG */
+    border-color: transparent;
+}
+
+body.dark-theme .story-v2__text {
+    color: var(--text-main); /* Ensure light typography on dark philosophy section */
+}
+
+body.dark-theme .faq-item summary {
+    color: var(--text-main);
+}
+
+body.dark-theme .journey-line {
+    opacity: 0.1; /* Subtler lines for dark mode elegance */
+}

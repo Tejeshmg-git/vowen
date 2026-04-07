@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Begin Your Story | Vowen Contact & Inquiry</title>
+    <!-- SEO Requirements (PDF 1.1, Guidelines 7) -->
+    <meta name="description" content="Begin your bespoke calligraphy journey with Vowen. Contact our studio for wedding invitations, fine art commissions, and branding consultations.">
+    
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link id="theme-style" rel="stylesheet" href="../assets/css/dark-mode.css" media="none">
+    <link id="rtl-style" rel="stylesheet" href="../assets/css/rtl.css" media="none">
+    
+    <!-- Lucide Icons & Favicon (Per Guidelines 6) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23BFA37E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z'/><line x1='16' y1='8' x2='22' y2='22'/><line x1='17.5' y1='15' x2='9' y2='15'/></svg>">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .contact-placeholder {
+            background-color: var(--bg-paper);
+            border: 1px dashed var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-soft);
+            font-family: var(--font-heading);
+            font-style: italic;
+            text-align: center;
+            border-radius: var(--radius-small, 4px);
+        }
+
+        /* Form Styling */
+        .inquiry-form {
+            background: var(--bg-light);
+            padding: var(--space-64) var(--space-48);
+            border-radius: var(--radius);
+            border: 1px solid var(--glass-border);
+        }
+
+        @media screen and (max-width: 480px) {
+            .inquiry-form {
+                padding: var(--space-48) var(--space-24);
+                border-radius: 24px;
+            }
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-32);
+        }
+
+        @media screen and (min-width: 768px) {
+            .form-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .form-grid .full-width {
+                grid-column: span 2;
+            }
+        }
+
+        .form-field {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-8);
+        }
+
+        .form-field label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--text-soft);
+            font-weight: 600;
+        }
+
+        .form-input {
+            width: 100%;
+            box-sizing: border-box;
+            background: var(--bg-paper);
+            border: 1px solid var(--glass-border);
+            padding: var(--space-16);
+            border-radius: var(--radius-small);
+            font-family: var(--font-body);
+            color: var(--text-primary);
+            transition: var(--transition);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(191, 163, 126, 0.1);
+        }
+
+        textarea.form-input {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            background: rgba(191, 163, 126, 0.1);
+            color: var(--primary);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: var(--space-24);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #4CAF50;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .location-card {
+            padding: var(--space-64) var(--space-48);
+            border-left: 2px solid var(--primary);
+            background: rgba(255, 255, 255, 0.03);
+            transition: var(--transition);
+            border-radius: 0 var(--radius-small) var(--radius-small) 0;
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-8);
+            border-top: 1px solid rgba(255,255,255,0.05); /* Architectural top border */
+            border-right: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        body.dark-theme .location-card {
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .location-card:hover {
+            background: rgba(255, 255, 255, 0.06);
+            transform: translateX(8px);
+        }
+
+        .location-card .studio-tag {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            color: var(--primary);
+            margin-bottom: var(--space-16);
+            display: block;
+            font-weight: 600;
+        }
+
+        .location-card h3 {
+            font-size: 2.25rem;
+            margin-bottom: var(--space-12);
+            font-style: italic;
+            color: white !important; /* Constant visibility on dark section */
+            line-height: 1;
+        }
+
+        .location-card .address-line {
+            font-size: 0.9375rem;
+            color: rgba(255,255,255,0.85) !important;
+            letter-spacing: 0.02em;
+        }
+
+        .location-card .studio-focus {
+            margin-top: var(--space-24);
+            opacity: 0.7;
+            font-size: 0.875rem;
+            font-style: normal;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: var(--space-16);
+            color: white !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header (Standardized Pages V1) -->
+    <header class="header header--light-nav" id="header">
+        <div class="container header__container">
+            <a href="../index.html" class="logo">
+                <i data-lucide="feather" class="logo__icon"></i>
+                <span class="logo__text">VOWEN</span>
+            </a>
+            
+            <nav class="nav" id="nav-menu">
+                <ul class="nav__list">
+                    <li><a href="../index.html" class="nav__link">Home V1</a></li>
+                    <li><a href="../home-v2.html" class="nav__link">Home V2</a></li>
+                    <li><a href="about.html" class="nav__link">About</a></li>
+                    <li><a href="services.html" class="nav__link">Services</a></li>
+                    <li><a href="portfolio.html" class="nav__link">Portfolio</a></li>
+                    <li><a href="pricing.html" class="nav__link">Pricing</a></li>
+                    <li><a href="contact.html" class="nav__link active">Contact</a></li>
+                </ul>
+
+                <div class="nav__mobile-actions">
+                    <div class="nav__toggles" style="margin-bottom: var(--space-24);">
+                        <div class="theme-toggle" id="theme-toggle-mobile" title="Toggle Theme">
+                            <i data-lucide="moon"></i>
+                        </div>
+                        <div class="rtl-toggle" id="rtl-toggle-mobile" title="Toggle Direction">
+                            <i data-lucide="languages"></i>
+                        </div>
+                    </div>
+                    <a href="signup.html" class="btn btn-primary">Book a Consult</a>
+                </div>
+            </nav>
+
+            <div class="header__actions">
+                <div class="header__desktop-actions">
+                    <div class="theme-toggle" id="theme-toggle" title="Toggle Theme">
+                        <i data-lucide="moon"></i>
+                    </div>
+                    <div class="rtl-toggle" id="rtl-toggle" title="Toggle Direction">
+                        <i data-lucide="languages"></i>
+                    </div>
+                    <a href="signup.html" class="btn btn-primary">Book a Consult</a>
+                </div>
+                <div class="menu-btn" id="nav-toggle">
+                    <i data-lucide="menu"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero section-padding" style="background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('../assets/images/contact/herosection-img.jpg'); background-size: cover; background-position: center; background-attachment: fixed; min-height: 50vh; display: flex; align-items: center; color: white;">
+            <div class="container">
+                <div class="text-center" style="max-width: 800px; margin: 0 auto;">
+                    <span class="section-subtitle" style="color: var(--primary); text-align: center;">Get in Touch</span>
+                    <h1 class="hero__title" style="color: white; font-style: italic; text-align: center;">Begin Your Heirloom Story</h1>
+                    <p class="hero__subtitle" style="color: rgba(255,255,255,0.8); max-width: 600px; margin: 0 auto; text-align: center;">Every collaboration begins with a single word. We invite you to share your vision with our studio.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 01. The Artisan Greeting (Editorial Intro) -->
+        <section class="section-padding">
+            <div class="container">
+                <div class="grid grid-2col-desktop" style="align-items: center;">
+                    <div>
+                        <span class="section-subtitle">The Studio Path</span>
+                        <h2 class="section-title">A Thoughtful Inquiry</h2>
+                        <p style="color: var(--text-soft); line-height: 1.8; margin-bottom: var(--space-24);">We approach every inquiry with the same meticulous care as our calligraphy. To ensure we can provide the highest level of artisanal focus, we limit the number of commissions we accept each season.</p>
+                        <div style="display: flex; flex-direction: column; gap: 4px;">
+                            <a href="mailto:studio@vowen.design" style="display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; padding: 6px 0;">
+                                <i data-lucide="mail" style="color: var(--primary); width: 18px; height: 18px;"></i>
+                                <span style="font-size: 0.9375rem; letter-spacing: 0.02em;">studio@vowen.design</span>
+                            </a>
+                            <a href="https://instagram.com/vowen.bespoke" target="_blank" style="display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; padding: 6px 0;">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary);">
+                                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+                                </svg>
+                                <span style="font-size: 0.9375rem; letter-spacing: 0.02em;">@vowen.bespoke</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div>
+                        <img src="../assets/images/contact/Ink on Vellum.jpg" alt="Ink on Vellum" style="width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: var(--radius);">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 02. The Bespoke Questionnaire (Main Form) -->
+        <section class="section-padding" style="background-color: var(--bg-light);">
+            <div class="container">
+                <div class="text-center" style="margin-bottom: var(--space-64);">
+                    <span class="section-subtitle">Commission Inquiry</span>
+                    <h2 class="section-title" style="text-align: center;">The Studio Questionnaire</h2>
+                </div>
+                
+                <div class="inquiry-form" style="max-width: 900px; margin: 0 auto;">
+                    <form action="#" method="POST">
+                        <div class="form-grid">
+                            <div class="form-field">
+                                <label for="full-name">Your Full Name</label>
+                                <input type="text" id="full-name" name="name" class="form-input" placeholder="e.g. Elena Rossi" required>
+                            </div>
+                            <div class="form-field">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" name="email" class="form-input" placeholder="e.g. elena@example.com" required>
+                            </div>
+                            <div class="form-field">
+                                <label for="event-date">Event Date</label>
+                                <input type="text" id="event-date" name="date" class="form-input" placeholder="Desired Month / Year">
+                            </div>
+                            <div class="form-field">
+                                <label for="guest-count">Approximate Guest Count</label>
+                                <input type="number" id="guest-count" name="guests" class="form-input" placeholder="e.g. 120">
+                            </div>
+                            <div class="form-field">
+                                <label for="service-type">Primary Interest</label>
+                                <select id="service-type" name="service" class="form-input">
+                                    <option value="full-suite">Full Invitation Suite</option>
+                                    <option value="day-of">Day-of Stationery (Menus, Placecards)</option>
+                                    <option value="art-commission">Individual Art Commission</option>
+                                    <option value="branding">Bespoke Brand Identity</option>
+                                </select>
+                            </div>
+                            <div class="form-field">
+                                <label for="budget">Initial Investment Range</label>
+                                <select id="budget" name="budget" class="form-input">
+                                    <option value="2000-4000">$2,000 - $4,000</option>
+                                    <option value="4000-8000">$4,000 - $8,000</option>
+                                    <option value="8000+">$8,000 +</option>
+                                </select>
+                            </div>
+                            <div class="form-field full-width">
+                                <label for="message">Tell us about your celebration & vision</label>
+                                <textarea id="message" name="message" class="form-input" placeholder="Share a few details about the mood, textures, or specific rituals you wish to preserve..."></textarea>
+                            </div>
+                            <div class="full-width" style="margin-top: var(--space-16);">
+                                <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Inquiry</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-padding">
+            <div class="container">
+                <div class="text-center" style="max-width: 800px; margin: 0 auto;">
+                    <span class="section-subtitle">Visual Dialogue</span>
+                    <h2 class="section-title" style="text-align: center;">Book a Virtual Consultation</h2>
+                    <p style="color: var(--text-soft); margin-bottom: var(--space-48); text-align: center;">For those who prefer a dialogue, we offer 30-minute discovery calls to discuss your vision in detail and explore our tactile samples via video.</p>
+                    <div style="display: flex; justify-content: center;">
+                        <a href="#" class="btn btn-secondary">Reserve a Time Slot</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04. Studio Presence (Global Locations) -->
+        <section class="section-padding" style="background-color: var(--secondary); color: white;">
+            <div class="container">
+                <div class="text-center" style="margin-bottom: var(--space-80);">
+                    <span class="section-subtitle" style="color: var(--primary);">Our Presence</span>
+                    <h2 class="section-title" style="color: white; text-align: center;">Global Studios</h2>
+                </div>
+                <div class="grid grid-2col-desktop">
+                    <div class="location-card">
+                        <span class="studio-tag">North America</span>
+                        <h3>New York City</h3>
+                        <p class="address-line">West Village Annex</p>
+                        <p class="address-line">By Private Appointment Only</p>
+                        <p class="studio-focus">Focused on Architecture & Legacy Commissions</p>
+                    </div>
+                    <div class="location-card">
+                        <span class="studio-tag">Europe</span>
+                        <h3>Paris</h3>
+                        <p class="address-line">Le Marais Studio</p>
+                        <p class="address-line">Quarterly Availability</p>
+                        <p class="studio-focus">Home of our Traditional European Scripts</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 05. Preparation Notes (Pre-Inquiry FAQ) -->
+        <section class="section-padding">
+            <div class="container">
+                <div class="text-center" style="margin-bottom: var(--space-64);">
+                    <span class="section-subtitle">Preparation</span>
+                    <h2 class="section-title" style="text-align: center;">Before You Inquire</h2>
+                </div>
+                <div class="grid grid-3col-desktop">
+                    <div style="text-align: center;">
+                        <i data-lucide="calendar" style="width: 32px; height: 32px; color: var(--primary); margin-bottom: var(--space-24);"></i>
+                        <h3 style="margin-bottom: var(--space-12);">Finalize Dates</h3>
+                        <p style="font-size: 0.875rem; color: var(--text-soft);">Have your venue and event date confirmed to ensure we can check our studio availability.</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <i data-lucide="users" style="width: 32px; height: 32px; color: var(--primary); margin-bottom: var(--space-24);"></i>
+                        <h3 style="margin-bottom: var(--space-12);">Count Your Guests</h3>
+                        <p style="font-size: 0.875rem; color: var(--text-soft);">An approximate guest count is essential for calculating material and hand-lettering labor.</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <i data-lucide="palette" style="width: 32px; height: 32px; color: var(--primary); margin-bottom: var(--space-24);"></i>
+                        <h3 style="margin-bottom: var(--space-12);">Gather Inspiration</h3>
+                        <p style="font-size: 0.875rem; color: var(--text-soft);">Compile a few textures or colors that resonate with your celebration’s mood.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-padding" style="background-color: var(--bg-paper); border-top: 1px solid var(--glass-border);">
+            <div class="container text-center" style="max-width: 800px;">
+                <div class="status-badge" style="margin-left: auto; margin-right: auto;">
+                    <span class="status-dot"></span>
+                    Now Booking: Autumn/Winter 2026
+                </div>
+                <h2 class="section-title" style="text-align: center;">Your legacy is in good hands.</h2>
+                <p style="color: var(--text-soft); font-style: italic; font-family: var(--font-heading); font-size: 1.25rem; text-align: center;">“We don’t just write invitations; we preserve promises. Every nib stroke is a commitment to the history of your family.”</p>
+                <p style="margin-top: var(--space-32); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--primary); text-align: center;">Vowen Artisan Studio</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__grid">
+                <!-- Column 1: Brand -->
+                <div class="footer__column-brand">
+                    <a href="../index.html" class="logo" style="margin-bottom: 0;">
+                        <i data-lucide="feather" class="logo__icon"></i>
+                        <span class="logo__text">VOWEN</span>
+                    </a>
+                    <p class="footer__brand-text">Artisanal calligraphy and bespoke invitation suites for the modern classic celebration.</p>
+                    <div class="footer__socials">
+                        <a href="#" class="footer__social-link" aria-label="Instagram">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
+                        </a>
+                        <a href="#" class="footer__social-link" aria-label="Facebook">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                        </a>
+                        <a href="#" class="footer__social-link" aria-label="LinkedIn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                        </a>
+                        <a href="#" class="footer__social-link" aria-label="YouTube">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"></path><path d="m10 15 5-3-5-3z"></path></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Column 2: Explore -->
+                <div class="footer__column-explore">
+                    <h4 class="footer__column-title">Explore</h4>
+                    <ul class="footer__list">
+                        <li><a href="../index.html" class="footer__link">Home V1</a></li>
+                        <li><a href="../home-v2.html" class="footer__link">Home V2</a></li>
+                        <li><a href="portfolio.html" class="footer__link">Portfolio</a></li>
+                        <li><a href="pricing.html" class="footer__link">Pricing</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Company -->
+                <div class="footer__column-company">
+                    <h4 class="footer__column-title">Company</h4>
+                    <ul class="footer__list">
+                        <li><a href="about.html" class="footer__link">About</a></li>
+                        <li><a href="contact.html" class="footer__link">Contact</a></li>
+                        <li><a href="services.html" class="footer__link">Services</a></li>
+                        <li><a href="404.html" class="footer__link">404 Error</a></li>
+                        <li><a href="coming-soon.html" class="footer__link">Coming Soon</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Newsletter -->
+                <div class="footer__column-newsletter">
+                    <h4 class="footer__column-title">Stay Updated</h4>
+                    <p class="footer__newsletter-subtitle">Join our private studio journal.</p>
+                    <form class="footer__subscribe-group">
+                        <input type="email" class="footer__input" placeholder="Email address" required>
+                        <button type="submit" class="footer__subscribe-btn">Subscribe</button>
+                    </form>
+                    <span class="footer__spam-note">✦ No spam. Strictly artisanal inspiration.</span>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="footer__bottom">
+                <p class="footer__copy">&copy; 2026 Vowen Design. All rights reserved.</p>
+                <div class="footer__legal">
+                    <a href="#" class="footer__legal-link">Privacy</a>
+                    <a href="#" class="footer__legal-link">Terms</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../assets/js/main.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

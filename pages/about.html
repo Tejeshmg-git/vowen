@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About The Studio | Vowen Artisan Calligraphy</title>
+    <!-- SEO Requirements (PDF 1.1, Guidelines 7) -->
+    <meta name="description" content="Discover the story behind Vowen. Our passion for ink, paper, and the preservation of love stories through artisanal calligraphy.">
+    
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/v2-style.css">
+    <link id="theme-style" rel="stylesheet" href="../assets/css/dark-mode.css" media="none">
+    <link id="rtl-style" rel="stylesheet" href="../assets/css/rtl.css" media="none">
+    
+    <!-- Lucide Icons & Favicon (Per Guidelines 6) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23BFA37E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z'/><line x1='16' y1='8' x2='2' y2='22'/><line x1='17.5' y1='15' x2='9' y2='15'/></svg>">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Isolated About-Page Refinements */
+        .about-page .hero-v2 {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('../assets/images/about/herosection-img.jpg') center/cover no-repeat;
+            color: white;
+            padding: var(--space-120) 0;
+        }
+
+        .about-page .hero-v2__content {
+            text-align: center;
+            margin: 0 auto;
+            max-width: 900px;
+        }
+
+        .about-page .hero-v2__title {
+            font-size: clamp(3rem, 8vw, 5.5rem);
+            color: white !important;
+            margin-bottom: var(--space-32);
+        }
+
+        .about-page .hero-v2__subtitle {
+            color: rgba(255,255,255,0.9) !important;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .about-page .hero-v2 .section-subtitle {
+            color: white !important;
+        }
+
+        .about-page .section-v2 {
+            padding: var(--space-120) 0;
+            background-color: var(--bg-light);
+        }
+
+        .about-page .craft-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-80);
+            align-items: center;
+        }
+
+        .about-page .story-quote {
+            font-family: var(--font-body);
+            font-size: 1.25rem;
+            line-height: 1.5;
+            font-style: italic;
+            color: var(--secondary);
+            margin-bottom: var(--space-64);
+            border-left: none;
+            padding: 0;
+        }
+
+        /* The Signature Method - Workflow Section */
+        .about-page .method-v2 {
+            background-color: var(--bg-paper);
+            color: var(--text-main);
+            padding: var(--space-120) 0;
+        }
+
+        .about-page .method-v2 .section-title,
+        .about-page .section-v2 .section-title { 
+            text-align: center;
+            width: 100%;
+            color: var(--secondary);
+        }
+
+        /* Center Section Titles Globally on About for Hardening */
+        .about-page .section-title {
+            text-align: center;
+            width: 100%;
+            color: var(--secondary);
+        }
+
+        /* Strategic White/Bone for Fixed-Dark Sections only */
+        .about-page .archival-split .section-title {
+            color: #FAF9F6 !important;
+        }
+
+        /* Theme-Aware Method Steps */
+        .about-page .method-step h3 {
+            color: var(--secondary);
+        }
+
+        /* Specific Left Align for Split Sections */
+        .about-page .craft-row__content .section-title,
+        .about-page .manifesto-text .section-title,
+        .about-page .cta-content .section-title {
+            text-align: left;
+        }
+
+        .about-page .method-steps {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-64);
+        }
+
+        .about-page .method-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .about-page .method-icon {
+            width: 48px;
+            height: 48px;
+            color: var(--primary);
+            margin-bottom: var(--space-32);
+            opacity: 0.7;
+        }
+
+        .about-page .method-number {
+            font-family: var(--font-body);
+            font-size: 0.8125rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--primary);
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .about-page .method-step h3 {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            margin-bottom: var(--space-16);
+            color: var(--secondary);
+        }
+
+        .about-page .method-step p {
+            font-size: 0.9375rem;
+            color: var(--text-soft);
+            line-height: 1.6;
+            opacity: 0.8;
+            max-width: 300px;
+        }
+
+        /* Manifesto & Heritage - Editorial Split */
+        .about-page .archival-split {
+            background-color: #1A1512;
+            color: white;
+            padding: var(--space-120) 0;
+        }
+
+        .about-page .split-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-80);
+            align-items: center;
+        }
+
+        .about-page .placeholder-box {
+            background-color: rgba(255,255,255,0.05);
+            border-radius: 40px;
+            aspect-ratio: 1/1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255,255,255,0.2);
+            font-size: 0.875rem;
+        }
+
+        .about-page .pillar-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-48) var(--space-64);
+            margin-top: var(--space-64);
+        }
+
+        .about-page .circle-brand {
+            aspect-ratio: 1/1;
+            border-radius: 50%;
+            overflow: hidden;
+            background-color: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .about-page .circle-brand img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* DARK THEME OVERRIDES FOR ABOUT PAGE */
+        body.dark-theme.about-page .section-v2,
+        body.dark-theme.about-page .hero-v2 {
+            background-color: var(--bg-light);
+        }
+
+        body.dark-theme.about-page .archival-split,
+        body.dark-theme.about-page .method-v2 {
+            background-color: var(--bg-paper);
+        }
+
+        body.dark-theme.about-page .hero-v2__title,
+        body.dark-theme.about-page .story-quote,
+        body.dark-theme.about-page .section-title,
+        body.dark-theme.about-page .method-step h3 {
+            color: var(--text-main) !important;
+        }
+
+        .about-page .heritage-list {
+            margin-top: var(--space-64);
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-64);
+            text-align: center;
+        }
+
+        .about-page .heritage-spec h4 {
+            color: var(--primary);
+            font-size: 0.8125rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            margin-bottom: 16px;
+        }
+
+        .about-page .heritage-spec p {
+            color: var(--text-soft);
+            font-size: 0.9375rem;
+            opacity: 0.9;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        @media (min-width: 768px) and (max-width: 1023px) {
+            .about-page .method-steps,
+            .about-page .heritage-list { 
+                grid-template-columns: repeat(2, 1fr); 
+                gap: var(--space-48);
+            }
+
+            .about-page .heritage-spec:last-child {
+                grid-column: span 2;
+                max-width: 500px;
+                margin: 0 auto;
+            }
+
+            .about-page .craft-row > div:first-child {
+                aspect-ratio: 1.2/1 !important;
+                max-height: 400px;
+                margin: 0 auto var(--space-48);
+                overflow: hidden;
+                border-radius: 40px;
+            }
+
+            .about-page .craft-row img,
+            .about-page .circle-brand {
+                width: 100%;
+                max-width: 500px;
+                margin: 0 auto;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .about-page .craft-row { grid-template-columns: 1fr 1fr; }
+            .about-page .split-grid { grid-template-columns: 1.1fr 0.9fr; }
+            .about-page .method-steps { grid-template-columns: repeat(4, 1fr); }
+            .about-page .heritage-list { grid-template-columns: repeat(3, 1fr); }
+            .about-page .heritage-spec:last-child { grid-column: auto; }
+        }
+    </style>
+</head>
+<body class="v2-theme about-page">
+
+    <!-- Header (Standardized Pages V1) -->
+    <header class="header header--v2" id="header">
+        <div class="container header__container">
+            <a href="../index.html" class="logo">
+                <i data-lucide="feather" class="logo__icon"></i>
+                <span class="logo__text">VOWEN</span>
+            </a>
+            
+            <nav class="nav" id="nav-menu">
+                <ul class="nav__list">
+                    <li><a href="../index.html" class="nav__link">Home V1</a></li>
+                    <li><a href="../home-v2.html" class="nav__link">Home V2</a></li>
+                    <li><a href="about.html" class="nav__link active">About</a></li>
+                    <li><a href="services.html" class="nav__link">Services</a></li>
+                    <li><a href="portfolio.html" class="nav__link">Portfolio</a></li>
+                    <li><a href="pricing.html" class="nav__link">Pricing</a></li>
+                    <li><a href="contact.html" class="nav__link">Contact</a></li>
+                </ul>
+
+                <!-- Mobile Actions (Hidden on Desktop) -->
+                <div class="nav__mobile-actions">
+                    <div class="nav__toggles" style="margin-bottom: var(--space-24);">
+                        <div class="theme-toggle" id="theme-toggle-mobile" title="Toggle Theme">
+                            <i data-lucide="moon"></i>
+                        </div>
+                        <div class="rtl-toggle" id="rtl-toggle-mobile" title="Toggle Direction">
+                            <i data-lucide="languages"></i>
+                        </div>
+                    </div>
+                    <a href="signup.html" class="btn btn-primary">Book a Consult</a>
+                </div>
+            </nav>
+
+            <div class="header__actions">
+                <div class="header__desktop-actions">
+                    <div class="theme-toggle" id="theme-toggle" title="Toggle Theme">
+                        <i data-lucide="moon"></i>
+                    </div>
+                    <div class="rtl-toggle" id="rtl-toggle" title="Toggle Direction">
+                        <i data-lucide="languages"></i>
+                    </div>
+                    <a href="signup.html" class="btn btn-primary">Book a Consult</a>
+                </div>
+                <div class="menu-btn" id="nav-toggle">
+                    <i data-lucide="menu"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- About Hero (Screenshot 1: Clean/White) -->
+        <section class="hero-v2">
+            <div class="container hero-v2__content">
+                <span class="section-subtitle">Since 2018</span>
+                <h1 class="hero-v2__title">The Heart of the Quill</h1>
+                <p class="hero-v2__subtitle">Vowen was founded on the belief that love stories are not meant to be scrolled, but touched, kept, and passed through generations.</p>
+            </div>
+        </section>
+
+        <!-- The Visionary (Screenshot 2: Side Split) -->
+        <section class="section-v2" id="vision">
+            <div class="container">
+                <div class="craft-row">
+                    <div style="aspect-ratio: 4/5;">
+                        <img src="../assets/images/about/The-Visionary.jpg" alt="Artisan Visionary" style="width: 100%; height: 100%; object-fit: cover; border-radius: 40px;">
+                    </div>
+                    <div class="craft-row__content">
+                        <span class="section-subtitle">The Visionary</span>
+                        <h2 class="section-title">The Artisan's Promise</h2>
+                        <p class="story-quote">“What began as a quiet love for ink and paper evolved into a pursuit of preserving love stories.”</p>
+                        <p style="margin-bottom: var(--space-24);">Vowen began in a small sunlit studio in Paris, where our founder first discovered the meditative power of the nib. Today, we are a collective of artisans dedicated to the slow art of hand-lettering in a fast-paced digital world.</p>
+                        <p>Every stroke we make is intentional. Every shade of gold we gild is selected for its timelessness. We don't just design stationery; we create artifacts of your most precious moments.</p>
+                        
+                        <div class="pillar-columns" style="margin-top: var(--space-48);">
+                            <div class="pillar-item">
+                                <p style="color: var(--text-soft); font-size: 0.8125rem;">Every stroke we make is intentional.</p>
+                            </div>
+                            <div class="pillar-item">
+                                <p style="color: var(--text-soft); font-size: 0.8125rem;">Museum-grade archival standards.</p>
+                            </div>
+                        </div>
+
+                        <a href="services.html" class="btn btn-primary" style="margin-top: var(--space-48); border-radius: 50px;">Touch the Legacy <i data-lucide="arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- THE PROCESS (VERTICAL SIGNATURE METHOD) -->
+        <section class="section-v2 method-v2" id="method">
+            <div class="container">
+                <div class="text-center" style="margin-bottom: var(--space-96);">
+                    <span class="section-subtitle">The Signature Method</span>
+                    <h2 class="section-title">A Seamless Journey to Art</h2>
+                </div>
+                
+                <div class="method-steps">
+                    <!-- Step 1 -->
+                    <div class="method-step">
+                        <i data-lucide="message-square" class="method-icon"></i>
+                        <span class="method-number">01. Consultation</span>
+                        <h3>Vision Casting</h3>
+                        <p>A private consultation to map out the emotional landscape of your event and select your core elements.</p>
+                    </div>
+                    <!-- Step 2 -->
+                    <div class="method-step">
+                        <i data-lucide="palette" class="method-icon"></i>
+                        <span class="method-number">02. Concept Design</span>
+                        <h3>Master Sketching</h3>
+                        <p>Our artisans hand-draw several concepts, focusing on the unique ligatures and artistic flourishes of your names.</p>
+                    </div>
+                    <!-- Step 3 -->
+                    <div class="method-step">
+                        <i data-lucide="sparkles" class="method-icon"></i>
+                        <span class="method-number">03. Refinement</span>
+                        <h3>Artisanal Gilding</h3>
+                        <p>We collaborate on final papers, ink depths, and wax seal motifs until every single detail is perfected.</p>
+                    </div>
+                    <!-- Step 4 -->
+                    <div class="method-step">
+                        <i data-lucide="gift" class="method-icon"></i>
+                        <span class="method-number">04. Final Delivery</span>
+                        <h3>The Preservation</h3>
+                        <p>Your suites are carefully packaged and delivered as a pristine gift for your honored guests to cherish.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- The Manifesto (Screenshot 3: Split) -->
+        <section class="archival-split">
+            <div class="container">
+                <div class="split-grid">
+                    <div class="manifesto-text">
+                        <span class="section-subtitle">The Manifesto</span>
+                        <h2 class="section-title">Beyond the Invitation</h2>
+                        <p style="opacity: 0.8; margin-bottom: var(--space-32);">We believe that in a world of instant messages, a physical letter is the highest form of respect. It shows that you took the time to create something tangible for your loved ones.</p>
+                        <p style="opacity: 0.8;">Our philosophy is rooted in the intersection of Italian heritage and contemporary minimalism. We value the "imperfections" of hand-lettering because it proves a human soul was behind the work.</p>
+                    </div>
+                    <div style="aspect-ratio: 16/10;">
+                        <img src="../assets/images/about/The-Manifesto.jpg" alt="Signature Process" style="width: 100%; height: 100%; object-fit: cover; border-radius: 40px;">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Heritage Values -->
+        <section class="section-v2" style="background-color: var(--bg-light);">
+            <div class="container text-center">
+                <span class="section-subtitle">The Heritage Standard</span>
+                <h2 class="section-title">Uncompromising Quality</h2>
+                
+                <div class="heritage-list" style="max-width: 1200px; margin: var(--space-64) auto 0;">
+                    <div class="heritage-spec">
+                        <h4>Authentic Materials</h4>
+                        <p style="color: var(--text-soft);">We source 100% cotton handmade papers from century-old mills in Italy and Japan, ensuring a tactile experience like no other.</p>
+                    </div>
+                    <div class="heritage-spec">
+                        <h4>Heritage Inks</h4>
+                        <p style="color: var(--text-soft);">Our inks are hand-mixed in our studio using traditional pigments that will not fade for over 100 years.</p>
+                    </div>
+                    <div class="heritage-spec">
+                        <h4>Archival Precision</h4>
+                        <p style="color: var(--text-soft);">Every suite is treated to museum-grade standards, ensuring your legacy is preserved for the next generation.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Strategic CTA (Screenshot 4: Pillar Split) -->
+        <section class="archival-split">
+            <div class="container">
+                <div class="split-grid">
+                    <div class="cta-content">
+                        <span class="section-subtitle">Begin Your Legacy</span>
+                        <h2 class="section-title">Let’s Craft Your <br>Story Together.</h2>
+                        <p style="opacity: 0.8; margin-bottom: var(--space-32);">Whether it is a single commission or a full wedding suite, your project receives the same artisanal focus and archival precision.</p>
+                        
+                        <div class="pillar-columns">
+                            <div class="pillar-item">
+                                <h4>Bespoke Inks</h4>
+                                <p style="font-size: 0.8125rem; opacity: 0.7;">Hand-mixed pigments.</p>
+                            </div>
+                            <div class="pillar-item">
+                                <h4>Hand-Crafted</h4>
+                                <p style="font-size: 0.8125rem; opacity: 0.7;">100% manual process.</p>
+                            </div>
+                            <div class="pillar-item">
+                                <h4>Global Delivery</h4>
+                                <p style="font-size: 0.8125rem; opacity: 0.7;">Worldwide white-glove.</p>
+                            </div>
+                            <div class="pillar-item">
+                                <h4>Archival Quality</h4>
+                                <p style="font-size: 0.8125rem; opacity: 0.7;">Generational durability.</p>
+                            </div>
+                        </div>
+
+                        <div class="hero__buttons" style="margin-top: var(--space-64);">
+                            <a href="services.html" class="btn btn-primary" style="border-radius: 50px;">View Services</a>
+                            <a href="signup.html" class="btn btn-secondary" style="border-color: white; color: white; border-radius: 50px;">Book a Consult</a>
+                        </div>
+                    </div>
+                    <div class="circle-brand">
+                        <img src="../assets/images/about/Begin-Your-Legacy.jpg" alt="Artisan Suite Detail">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__grid">
+                <!-- Column 1: Brand -->
+                <div class="footer__column-brand">
+                    <a href="../index.html" class="logo" style="margin-bottom: 0;">
+                        <i data-lucide="feather" class="logo__icon"></i>
+                        <span class="logo__text">VOWEN</span>
+                    </a>
+                    <p class="footer__brand-text">Artisanal calligraphy and bespoke invitation suites for the modern classic celebration.</p>
+                    <div class="footer__socials">
+                        <a href="#" class="footer__social-link" aria-label="Instagram">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
+                        </a>
+                        <a href="#" class="footer__social-link" aria-label="Facebook">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                        </a>
+                        <a href="#" class="footer__social-link" aria-label="LinkedIn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                        </a>
+                        <a href="#" class="footer__social-link" aria-label="YouTube">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"></path><path d="m10 15 5-3-5-3z"></path></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Column 2: Explore -->
+                <div class="footer__column-explore">
+                    <h4 class="footer__column-title">Explore</h4>
+                    <ul class="footer__list">
+                        <li><a href="../index.html" class="footer__link">Home V1</a></li>
+                        <li><a href="../home-v2.html" class="footer__link">Home V2</a></li>
+                        <li><a href="portfolio.html" class="footer__link">Portfolio</a></li>
+                        <li><a href="pricing.html" class="footer__link">Pricing</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Company -->
+                <div class="footer__column-company">
+                    <h4 class="footer__column-title">Company</h4>
+                    <ul class="footer__list">
+                        <li><a href="about.html" class="footer__link">About</a></li>
+                        <li><a href="contact.html" class="footer__link">Contact</a></li>
+                        <li><a href="services.html" class="footer__link">Services</a></li>
+                        <li><a href="404.html" class="footer__link">404 Error</a></li>
+                        <li><a href="coming-soon.html" class="footer__link">Coming Soon</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Newsletter -->
+                <div class="footer__column-newsletter">
+                    <h4 class="footer__column-title">Stay Updated</h4>
+                    <p class="footer__newsletter-subtitle">Join our private studio journal.</p>
+                    <form class="footer__subscribe-group">
+                        <input type="email" class="footer__input" placeholder="Email address" required>
+                        <button type="submit" class="footer__subscribe-btn">Subscribe</button>
+                    </form>
+                    <span class="footer__spam-note">✦ No spam. Strictly artisanal inspiration.</span>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="footer__bottom">
+                <p class="footer__copy">&copy; 2026 Vowen Design. All rights reserved.</p>
+                <div class="footer__legal">
+                    <a href="#" class="footer__legal-link">Privacy</a>
+                    <a href="#" class="footer__legal-link">Terms</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../assets/js/main.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

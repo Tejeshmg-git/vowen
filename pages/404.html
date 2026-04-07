@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 | Narrative Interrupted</title>
+    <meta name="description" content="The page you seek has been misplaced in our studio archives. Return to the Vowen home gallery.">
+    
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link id="theme-style" rel="stylesheet" href="../assets/css/dark-mode.css" media="none">
+    
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23BFA37E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z'/><line x1='16' y1='8' x2='2' y2='22'/><line x1='17.5' y1='15' x2='9' y2='15'/></svg>">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        body {
+            background-color: var(--bg-paper);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: var(--space-48) var(--space-24);
+            text-align: center;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .content-card {
+            background: var(--bg-light);
+            width: 100%;
+            max-width: 540px;
+            padding: var(--space-80) var(--space-48);
+            border-radius: var(--radius);
+            box-shadow: 
+                0 4px 6px -1px rgba(0, 0, 0, 0.05),
+                0 15px 30px -5px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--glass-border);
+            position: relative;
+            z-index: 10;
+            animation: cardReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes cardReveal {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .studio-brand {
+            margin-bottom: var(--space-48);
+        }
+
+        .error-tag {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            color: var(--primary);
+            font-weight: 700;
+            display: block;
+            margin-bottom: var(--space-16);
+        }
+
+        .title {
+            font-family: var(--font-heading);
+            font-size: 2.25rem;
+            margin-bottom: var(--space-24);
+            font-style: italic;
+            font-weight: 500;
+        }
+
+
+
+        .subtitle {
+            font-size: 1rem;
+            color: var(--text-soft);
+            max-width: 380px;
+            margin: var(--space-32) auto var(--space-48);
+            line-height: 1.8;
+            font-weight: 400;
+        }
+
+        .btn-return {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 18px 48px;
+            border-radius: var(--radius-small);
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            cursor: pointer;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .btn-return:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(191, 163, 126, 0.3);
+            background: var(--secondary);
+        }
+
+        /* Header Navigation */
+        .studio-header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: var(--space-32);
+            z-index: 100;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-soft);
+            text-decoration: none;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            transition: var(--transition);
+        }
+
+        .back-link:hover {
+            color: var(--primary);
+        }
+
+        @media screen and (max-width: 480px) {
+            .content-card { padding: var(--space-48) var(--space-24); }
+            .title { font-size: 1.5rem; }
+            .watermark-404 { font-size: 60vw; }
+        }
+    </style>
+</head>
+<body class="light-theme">
+
+    <header class="studio-header" style="text-align: left;">
+        <a href="../index.html" class="back-link">
+            <i data-lucide="arrow-left" style="width: 16px; height: 16px;"></i>
+            Return to Home
+        </a>
+    </header>
+
+    <div class="content-card">
+        <div class="studio-brand">
+            <a href="../index.html" style="display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text-primary);">
+                <i data-lucide="feather" style="color: var(--primary); width: 28px; height: 28px;"></i>
+                <span style="font-family: var(--font-heading); font-size: 1.25rem; letter-spacing: 0.25em; font-weight: 600;">VOWEN</span>
+            </a>
+        </div>
+
+        <div style="font-family: var(--font-heading); font-size: 3rem; color: var(--primary); opacity: 0.2; line-height: 1; margin-bottom: 8px;">404</div>
+        <span class="error-tag">Archive Error</span>
+        <h1 class="title">A Narrative Interrupted</h1>
+        
+        <p class="subtitle">The narrative stroke you are seeking has been misplaced in our archives. Perhaps it is time to return to the beginning.</p>
+
+        <a href="contact.html" class="btn-return">Contact our Studio</a>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        // Theme Persistence Logic
+        const themeStyle = document.getElementById('theme-style');
+        const currentTheme = localStorage.getItem('theme');
+        if (currentTheme === 'dark') {
+            document.body.classList.add('dark-theme');
+            themeStyle.media = 'all';
+        }
+    </script>
+</body>
+</html>

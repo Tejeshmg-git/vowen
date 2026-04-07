@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curated Legacies | Vowen Portfolio</title>
+    <!-- SEO Requirements (PDF 1.1, Guidelines 7) -->
+    <meta name="description" content="Discover the Portfolio of Vowen. A collection of bespoke wedding suites, hand-lettered details, and fine art calligraphy crafted for generations to keep.">
+    
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link id="theme-style" rel="stylesheet" href="../assets/css/dark-mode.css" media="none">
+    <link id="rtl-style" rel="stylesheet" href="../assets/css/rtl.css" media="none">
+    
+    <!-- Lucide Icons & Favicon (Per Guidelines 6) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23BFA37E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z'/><line x1='16' y1='8' x2='2' y2='22'/><line x1='17.5' y1='15' x2='9' y2='15'/></svg>">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .portfolio-placeholder {
+            background-color: var(--bg-paper);
+            border: 1px dashed var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-soft);
+            font-family: var(--font-heading);
+            font-style: italic;
+            text-align: center;
+            border-radius: var(--radius-small, 4px);
+        }
+        
+        body.dark-theme .portfolio-placeholder {
+            background-color: rgba(255,255,255,0.05);
+        }
+
+        .category-tag {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--primary);
+            margin-bottom: var(--space-16);
+            display: block;
+        }
+
+        .project-meta {
+            margin-top: var(--space-24);
+        }
+
+        .project-meta h3 {
+            font-size: 2.25rem;
+            margin-bottom: var(--space-8);
+            font-style: italic;
+        }
+
+        .project-meta p {
+            font-size: 0.875rem;
+            color: var(--text-soft);
+            letter-spacing: 0.05em;
+        }
+
+        .filter-nav {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-32);
+            margin-bottom: var(--space-64);
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: none;
+            border: none;
+            font-family: var(--font-body);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--text-soft);
+            cursor: pointer;
+            padding-bottom: 4px;
+            border-bottom: 1px solid transparent;
+            transition: var(--transition);
+        }
+
+        .filter-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .filter-btn:hover {
+            color: var(--primary);
+        }
+
+        .texture-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--radius);
+        }
+
+        .texture-caption {
+            position: absolute;
+            bottom: var(--space-24);
+            left: var(--space-24);
+            color: white;
+            z-index: 2;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: var(--transition);
+        }
+
+        .texture-card:hover .texture-caption {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .texture-card::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(transparent, rgba(0,0,0,0.4));
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .texture-card:hover::after {
+            opacity: 1;
+        }
+
+        /* Archive Grid Specifics */
+        .archive-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-48);
+        }
+
+        @media screen and (min-width: 768px) {
+            .archive-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: var(--space-32);
+            }
+        }
+
+        @media screen and (min-width: 1280px) {
+            .archive-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: var(--space-48);
+            }
+        }
+
+        /* Filter System Logic Styles */
+        .portfolio-item-v3.hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header (Standardized Pages V1) -->
+    <header class="header header--light-nav" id="header">
+        <div class="container header__container">
+            <a href="../index.html" class="logo">
+                <i data-lucide="feather" class="logo__icon"></i>
+                <span class="logo__text">VOWEN</span>
+            </a>
+            
+            <nav class="nav" id="nav-menu">
+                <ul class="nav__list">
+                    <li><a href="../index.html" class="nav__link">Home V1</a></li>
+                    <li><a href="../home-v2.html" class="nav__link">Home V2</a></li>
+                    <li><a href="about.html" class="nav__link">About</a></li>
+                    <li><a href="services.html" class="nav__link">Services</a></li>
+                    <li><a href="portfolio.html" class="nav__link active">Portfolio</a></li>
+                    <li><a href="pricing.html" class="nav__link">Pricing</a></li>
+                    <li><a href="contact.html" class="nav__link">Contact</a></li>
+                </ul>
+
+                <div class="nav__mobile-actions">
+                    <div class="nav__toggles" style="margin-bottom: var(--space-24);">
+                        <div class="theme-toggle" id="theme-toggle-mobile" title="Toggle Theme">
+                            <i data-lucide="moon"></i>
+                        </div>
+                        <div class="rtl-toggle" id="rtl-toggle-mobile" title="Toggle Direction">
+                            <i data-lucide="languages"></i>
+                        </div>
+                    </div>
+                    <a href="signup.html" class="btn btn-primary">Book a Consult</a>
+                </div>
+            </nav>
+
+            <div class="header__actions">
+                <div class="header__desktop-actions">
+                    <div class="theme-toggle" id="theme-toggle" title="Toggle Theme">
+                        <i data-lucide="moon"></i>
+                    </div>
+                    <div class="rtl-toggle" id="rtl-toggle" title="Toggle Direction">
+                        <i data-lucide="languages"></i>
+                    </div>
+                    <a href="signup.html" class="btn btn-primary">Book a Consult</a>
+                </div>
+                <div class="menu-btn" id="nav-toggle">
+                    <i data-lucide="menu"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero section-padding" style="background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('../assets/images/portfolio/herosection-img.jpg'); background-size: cover; background-position: center; background-attachment: fixed; min-height: 60vh; display: flex; align-items: center; color: white;">
+            <div class="container">
+                <div class="text-center" style="max-width: 800px; margin: 0 auto;">
+                    <span class="section-subtitle" style="color: var(--primary);">Curated Legacies</span>
+                    <h1 class="hero__title" style="color: white; font-style: italic;">The Portfolio of Ink & Time</h1>
+                    <p class="hero__subtitle" style="color: rgba(255,255,255,0.8); max-width: 600px; margin: 0 auto;">A tactile journey through bespoke stationery, where every project is a sanctuary for a unique story.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 01. The Masterpiece Selection (Featured Projects) -->
+        <section class="section-padding">
+            <div class="container">
+                <div class="grid grid-2col-desktop" style="align-items: center; margin-bottom: var(--space-96);">
+                    <div class="featured-image">
+                        <img src="../assets/images/portfolio/The-Parisian-Nuptials.jpg" alt="The Parisian Nuptials" style="width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: var(--radius);">
+                    </div>
+                    <div class="featured-content">
+                        <span class="category-tag">Bespoke Suite</span>
+                        <h2 class="section-title" style="font-size: 3rem; margin-bottom: var(--space-24);">A Symphony in Bone & Charcoal</h2>
+                        <p style="color: var(--text-soft); margin-bottom: var(--space-32);">Created for a private celebration at Hôtel Ritz, this suite features hand-lettered flourishes in archival black ink on 600gsm cotton paper, finished with a bespoke wax crest.</p>
+                        <a href="#" class="btn btn-secondary" style="width: auto; padding: 0.8rem 2.5rem;">Explore Project</a>
+                    </div>
+                </div>
+
+                <div class="grid grid-2col-desktop" style="align-items: center; margin-bottom: var(--space-96);">
+                    <div class="featured-content">
+                        <span class="category-tag">Artisan Commission</span>
+                        <h2 class="section-title" style="font-size: 3rem; margin-bottom: var(--space-24);">The Gilded Vow Scrolls</h2>
+                        <p style="color: var(--text-soft); margin-bottom: var(--space-32);">A pair of museum-grade vellum scrolls, hand-gilded with 24k gold leaf and inscribed with bespoke vows in a proprietary Copperplate script.</p>
+                        <a href="#" class="btn btn-secondary" style="width: auto; padding: 0.8rem 2.5rem;">Explore Project</a>
+                    </div>
+                    <div class="featured-image">
+                        <img src="../assets/images/portfolio/Legacy-Vows.jpg" alt="Legacy Vows" style="width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: var(--radius);">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 02. The Versatile Script (Categorized Grid) -->
+        <section class="section-padding" style="background-color: var(--bg-light);">
+            <div class="container">
+                <div class="text-center" style="margin-bottom: var(--space-48);">
+                    <span class="section-subtitle">Works from the Studio</span>
+                    <h2 class="section-title" style="text-align: center;">The Archive</h2>
+                </div>
+
+                <div class="filter-nav">
+                    <button class="filter-btn active" data-filter="all">All Work</button>
+                    <button class="filter-btn" data-filter="invitations">Invitation Suites</button>
+                    <button class="filter-btn" data-filter="details">Day-of Details</button>
+                    <button class="filter-btn" data-filter="art">Fine Art</button>
+                    <button class="filter-btn" data-filter="branding">Branding</button>
+                </div>
+
+                <div class="grid archive-grid">
+                    <div class="portfolio-item-v3" data-category="invitations">
+                        <img src="../assets/images/portfolio/Invitations.jpg" alt="Ethereal Minimal" style="width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: var(--radius-small);">
+                        <div class="project-meta">
+                            <p class="category-tag">Invitations</p>
+                            <h3>Ethereal Minimal</h3>
+                        </div>
+                    </div>
+                    <div class="portfolio-item-v3" data-category="details">
+                        <img src="../assets/images/portfolio/Day-of-Details.jpg" alt="The Manor Menus" style="width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: var(--radius-small);">
+                        <div class="project-meta">
+                            <p class="category-tag">Day-of Details</p>
+                            <h3>The Manor Menus</h3>
+                        </div>
+                    </div>
+                    <div class="portfolio-item-v3" data-category="art">
+                        <img src="../assets/images/portfolio/Fine-Art.jpg" alt="Custom Poetry" style="width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: var(--radius-small);">
+                        <div class="project-meta">
+                            <p class="category-tag">Fine Art</p>
+                            <h3>Custom Poetry</h3>
+                        </div>
+                    </div>
+                    <div class="portfolio-item-v3" data-category="branding">
+                        <img src="../assets/images/portfolio/Branding.jpg" alt="Artisan Logo" style="width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: var(--radius-small);">
+                        <div class="project-meta">
+                            <p class="category-tag">Branding</p>
+                            <h3>Artisan Logo</h3>
+                        </div>
+                    </div>
+                    <div class="portfolio-item-v3" data-category="invitations">
+                        <img src="../assets/images/portfolio/The-Lake-Suite.jpg" alt="The Lake Suite" style="width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: var(--radius-small);">
+                        <div class="project-meta">
+                            <p class="category-tag">Invitations</p>
+                            <h3>The Lake Suite</h3>
+                        </div>
+                    </div>
+                    <div class="portfolio-item-v3" data-category="details">
+                        <img src="../assets/images/portfolio/Place-Cards-Collection.jpg" alt="Place Cards Collection" style="width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: var(--radius-small);">
+                        <div class="project-meta">
+                            <p class="category-tag">Day-of Details</p>
+                            <h3>Place Cards Collection</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 03. Legacy Materials (Tactile Close-ups) -->
+        <section class="section-padding">
+            <div class="container">
+                <div class="text-center" style="margin-bottom: var(--space-64);">
+                    <span class="section-subtitle">Tactile Soul</span>
+                    <h2 class="section-title" style="text-align: center;">Texture & Detail</h2>
+                </div>
+                <div class="grid grid-3col-desktop">
+                    <div class="texture-card">
+                        <img src="../assets/images/portfolio/Gold Leaf Edge.jpg" alt="Gold Leaf Edge" style="width: 100%; aspect-ratio: 1/1; object-fit: cover;">
+                        <div class="texture-caption">
+                            <h4>Gilded Edges</h4>
+                            <p style="font-size: 0.75rem;">Hand-applied 24k brilliance.</p>
+                        </div>
+                    </div>
+                    <div class="texture-card">
+                        <img src="../assets/images/portfolio/Handmade Fiber.jpg" alt="Handmade Fiber" style="width: 100%; aspect-ratio: 1/1; object-fit: cover;">
+                        <div class="texture-caption">
+                            <h4>Handmade Fiber</h4>
+                            <p style="font-size: 0.75rem;">Tactile artisan paper from Italy.</p>
+                        </div>
+                    </div>
+                    <div class="texture-card">
+                        <img src="../assets/images/portfolio/Traditional Seals.jpg" alt="Traditional Seals" style="width: 100%; aspect-ratio: 1/1; object-fit: cover;">
+                        <div class="texture-caption">
+                            <h4>Traditional Seals</h4>
+                            <p style="font-size: 0.75rem;">Deep impressions of modern classics.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04. Client Narratives (Editorial Stories) -->
+        <section class="section-padding" style="background-color: var(--secondary); color: white;">
+            <div class="container">
+                <div class="text-center" style="margin-bottom: var(--space-80);">
+                    <span class="section-subtitle" style="color: var(--primary);">Kind Words</span>
+                    <h2 class="section-title" style="color: white; text-align: center;">Client Stories</h2>
+                </div>
+                <div class="grid grid-2col-desktop" style="gap: var(--space-96);">
+                    <div class="testimonial-v3">
+                        <i data-lucide="quote" style="width: 48px; height: 48px; color: var(--primary); margin-bottom: var(--space-32); opacity: 0.5;"></i>
+                        <p style="font-size: 1.5rem; font-style: italic; font-family: var(--font-heading); line-height: 1.5; margin-bottom: var(--space-32);">“Working with Vowen was like watching a memory being written before it even happened. The weight of the paper and the curve of the ink told our story more clearly than words ever could.”</p>
+                        <div style="display: flex; align-items: center; gap: var(--space-16);">
+                            <img src="../assets/images/portfolio/Isabella & Julian.jpg" alt="Isabella & Julian" style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover;">
+                            <div>
+                                <h4 style="color: white; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.1em;">Isabella & Julian</h4>
+                                <p style="font-size: 0.75rem; opacity: 0.6;">Paris, France</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-v3">
+                        <i data-lucide="quote" style="width: 48px; height: 48px; color: var(--primary); margin-bottom: var(--space-32); opacity: 0.5;"></i>
+                        <p style="font-size: 1.5rem; font-style: italic; font-family: var(--font-heading); line-height: 1.5; margin-bottom: var(--space-32);">“The level of archival precision is unmatched. Our wedding vows are now framed in our home, a constant tactile reminder of our promise. Truly the highest form of respect for the written word.”</p>
+                        <div style="display: flex; align-items: center; gap: var(--space-16);">
+                            <img src="../assets/images/portfolio/Marcus & Elara.jpg" alt="Marcus & Elara" style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover;">
+                            <div>
+                                <h4 style="color: white; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.1em;">Marcus & Elara</h4>
+                                <p style="font-size: 0.75rem; opacity: 0.6;">New York, NY</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 05. From Nib to Paper (Creation Narrative) -->
+        <section class="section-padding">
+            <div class="container">
+                <div class="text-center" style="margin-bottom: var(--space-64);">
+                    <span class="section-subtitle">Behind the Quill</span>
+                    <h2 class="section-title" style="text-align: center;">Preparation to Product</h2>
+                </div>
+                <div class="grid grid-2col-desktop" style="align-items: center; gap: var(--space-64);">
+                    <div>
+                        <img src="../assets/images/portfolio/Graphite Sketch Phase.jpg" alt="Graphite Sketch" style="width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: var(--radius);">
+                        <h4 style="margin-top: var(--space-24); text-align: center; text-transform: uppercase; letter-spacing: 0.1em; color: var(--primary);">The Concept Sketch</h4>
+                    </div>
+                    <div>
+                        <img src="../assets/images/portfolio/Final Letterpress Result.jpg" alt="Final Result" style="width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: var(--radius);">
+                        <h4 style="margin-top: var(--space-24); text-align: center; text-transform: uppercase; letter-spacing: 0.1em; color: var(--primary);">The Final Letterpress</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 06. Begin Your Custom Story (Strategic CTA) -->
+        <section class="section-padding" style="background-color: var(--bg-paper); border-top: 1px solid var(--glass-border);">
+            <div class="container" style="max-width: 800px;">
+                <div class="text-center">
+                    <span class="section-subtitle">Your Future Legacy</span>
+                    <h2 class="section-title" style="margin-top: var(--space-24);">Ready to Begin Your Own Archive?</h2>
+                    <p style="color: var(--text-soft); margin-bottom: var(--space-48); max-width: 600px; margin-left: auto; margin-right: auto;">Every commission begins with a conversation. Let us help you craft the first tactile chapter of your story.</p>
+                    <div class="hero__buttons" style="justify-content: center; display: flex; gap: var(--space-24); flex-wrap: wrap;">
+                        <a href="pricing.html" class="btn btn-primary">View Investment</a>
+                        <a href="contact.html" class="btn btn-secondary">Inquire Now</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__grid">
+                <!-- Column 1: Brand -->
+                <div class="footer__column-brand">
+                    <a href="../index.html" class="logo" style="margin-bottom: 0;">
+                        <i data-lucide="feather" class="logo__icon"></i>
+                        <span class="logo__text">VOWEN</span>
+                    </a>
+                    <p class="footer__brand-text">Artisanal calligraphy and bespoke invitation suites for the modern classic celebration.</p>
+                    <div class="footer__socials">
+                        <a href="#" class="footer__social-link" aria-label="Instagram">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
+                        </a>
+                        <a href="#" class="footer__social-link" aria-label="Facebook">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                        </a>
+                        <a href="#" class="footer__social-link" aria-label="LinkedIn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                        </a>
+                        <a href="#" class="footer__social-link" aria-label="YouTube">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"></path><path d="m10 15 5-3-5-3z"></path></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Column 2: Explore -->
+                <div class="footer__column-explore">
+                    <h4 class="footer__column-title">Explore</h4>
+                    <ul class="footer__list">
+                        <li><a href="../index.html" class="footer__link">Home V1</a></li>
+                        <li><a href="../home-v2.html" class="footer__link">Home V2</a></li>
+                        <li><a href="portfolio.html" class="footer__link">Portfolio</a></li>
+                        <li><a href="pricing.html" class="footer__link">Pricing</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Company -->
+                <div class="footer__column-company">
+                    <h4 class="footer__column-title">Company</h4>
+                    <ul class="footer__list">
+                        <li><a href="about.html" class="footer__link">About</a></li>
+                        <li><a href="contact.html" class="footer__link">Contact</a></li>
+                        <li><a href="services.html" class="footer__link">Services</a></li>
+                        <li><a href="404.html" class="footer__link">404 Error</a></li>
+                        <li><a href="coming-soon.html" class="footer__link">Coming Soon</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Newsletter -->
+                <div class="footer__column-newsletter">
+                    <h4 class="footer__column-title">Stay Updated</h4>
+                    <p class="footer__newsletter-subtitle">Join our private studio journal.</p>
+                    <form class="footer__subscribe-group">
+                        <input type="email" class="footer__input" placeholder="Email address" required>
+                        <button type="submit" class="footer__subscribe-btn">Subscribe</button>
+                    </form>
+                    <span class="footer__spam-note">✦ No spam. Strictly artisanal inspiration.</span>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="footer__bottom">
+                <p class="footer__copy">&copy; 2026 Vowen Design. All rights reserved.</p>
+                <div class="footer__legal">
+                    <a href="#" class="footer__legal-link">Privacy</a>
+                    <a href="#" class="footer__legal-link">Terms</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../assets/js/main.js"></script>
+    <script>
+        lucide.createIcons();
+
+        // Portfolio Filter Engine
+        document.addEventListener('DOMContentLoaded', () => {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const items = document.querySelectorAll('.portfolio-item-v3');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Toggle Active Class
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    const filterValue = btn.getAttribute('data-filter');
+
+                    items.forEach(item => {
+                        const itemCategory = item.getAttribute('data-category');
+                        
+                        if (filterValue === 'all' || filterValue === itemCategory) {
+                            item.classList.remove('hidden');
+                        } else {
+                            item.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
