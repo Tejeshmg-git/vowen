@@ -239,6 +239,82 @@
             color: var(--text-main) !important;
         }
 
+        .about-page .team-v3 {
+            background-color: var(--bg-paper);
+            padding: var(--space-120) 0;
+        }
+
+        .about-page .team__grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-64);
+            margin-top: var(--space-80);
+        }
+
+        .about-page .team-member {
+            text-align: center;
+        }
+
+        .about-page .team-member__img {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto var(--space-32);
+            border: 1px solid var(--glass-border);
+            padding: 12px;
+            background-color: var(--bg-light);
+            transition: var(--transition);
+        }
+
+        .about-page .team-member:hover .team-member__img {
+            transform: scale(1.05);
+            border-color: var(--primary);
+        }
+
+        /* Portrait Centering Fixes */
+        .about-page .team-member:nth-child(1) .team-member__img { object-position: center 20%; } /* Clara */
+        .about-page .team-member:nth-child(2) .team-member__img { object-position: center 25%; } /* Toshiro */
+        .about-page .team-member:nth-child(3) .team-member__img { object-position: center 20%; } /* Elena */
+
+        .about-page .team-member h3 {
+            font-size: 1.75rem;
+            margin-bottom: 8px;
+            color: var(--secondary);
+        }
+
+
+        .about-page .team-member .role {
+            color: var(--primary);
+            font-size: 0.8125rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-style: italic;
+            display: block;
+            margin-bottom: var(--space-16);
+        }
+
+        .about-page .team-member p {
+            font-size: 0.875rem;
+            color: var(--text-soft);
+            max-width: 280px;
+            margin: 0 auto;
+            line-height: 1.6;
+            opacity: 0.8;
+        }
+
+        @media (min-width: 768px) {
+            .about-page .team__grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .about-page .team__grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
         .about-page .heritage-list {
             margin-top: var(--space-64);
             display: grid;
@@ -449,6 +525,44 @@
                 </div>
             </div>
         </section>
+
+        <!-- The Artisan Collective (New Team Section) -->
+        <section class="team-v3 section-padding" id="team">
+            <div class="container">
+                <div class="text-center">
+                    <span class="section-subtitle">The Collective</span>
+                    <h2 class="section-title">The Hands Behind the Nib</h2>
+                </div>
+                
+                <div class="team__grid">
+                    <!-- Member 1 -->
+                    <div class="team-member">
+                        <img src="../assets/images/about/Clara%20Vowen.jpg" alt="Clara Vowen" class="team-member__img">
+                        <span class="role">Founder & Lead Calligrapher</span>
+                        <h3>Clara Vowen</h3>
+                        <p>Dedicated to the preservation of handwriting as a form of architectural art.</p>
+                    </div>
+
+                    <!-- Member 2 -->
+                    <div class="team-member">
+                        <img src="../assets/images/about/Toshiro%20Mimura.jpg" alt="Toshiro Mimura" class="team-member__img">
+                        <span class="role">Paper & Vellum Artisan</span>
+                        <h3>Toshiro Mimura</h3>
+                        <p>Curating museum-grade archival surfaces from global mills for over 20 years.</p>
+                    </div>
+
+                    <!-- Member 3 -->
+                    <div class="team-member">
+                        <img src="../assets/images/about/Elena%20Rossi.jpg" alt="Elena Rossi" class="team-member__img">
+                        <span class="role">Fine Art Illustrator</span>
+                        <h3>Elena Rossi</h3>
+                        <p>Specializing in custom botanical ink drawings that frame our signature scripts.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
 
         <!-- Heritage Values -->
         <section class="section-v2" style="background-color: var(--bg-light);">

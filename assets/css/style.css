@@ -333,11 +333,22 @@ img {
 .nav__link.active {
     color: var(--primary) !important;
     font-weight: 600;
+    position: relative;
+}
+
+.nav__link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 20px;
+    height: 2px;
+    background-color: var(--primary);
 }
 
 /* Header over Dark Heroes (Non-Scrolled) */
 .header--light-nav:not(.scrolled) .logo,
-.header--light-nav:not(.scrolled) .nav__link,
+.header--light-nav:not(.scrolled) .nav__link:not(.active),
 .header--light-nav:not(.scrolled) [data-lucide] {
     color: #FAF9F6 !important;
 }
@@ -438,6 +449,11 @@ img {
     .nav.show-menu {
         right: 0;
     }
+
+    /* Ensure close icon is visible over dark sidenav */
+    .nav.show-menu ~ .header__actions .menu-btn {
+        color: #FAF9F6 !important;
+    }
     
     .nav__list {
         display: flex;
@@ -452,10 +468,18 @@ img {
         text-transform: none;
         letter-spacing: 0;
         color: #FAF9F6; /* Bright bone color for dark menu */
+        border-left: 2px solid transparent;
+        padding-left: 0;
+        transition: var(--transition);
     }
 
     .nav__link:hover, .nav__link.active {
-        color: var(--primary);
+        color: var(--primary) !important;
+    }
+
+    .nav__link.active {
+        border-left: 2px solid var(--primary);
+        padding-left: var(--space-16);
     }
 
     .nav__mobile-actions {
@@ -684,14 +708,19 @@ img {
 .process__number {
     font-family: var(--font-heading);
     font-size: 3rem;
-    color: var(--primary);
+    color: var(--secondary);
     line-height: 1;
     flex-shrink: 0;
 }
 
+
 .process__text h3 {
-    margin-bottom: var(--space-8);
+    font-weight: 700;
+    color: var(--primary);
+    margin-top: var(--space-16);
+    margin-bottom: var(--space-16);
 }
+
 
 /* Pricing Card Base */
 .pricing-card {
@@ -961,7 +990,7 @@ img {
 .footer__subscribe-group {
     display: flex;
     flex-direction: column;
-    gap: var(--space-12);
+    gap: var(--space-16);
     max-width: 400px;
     width: 100%;
 }
@@ -1083,6 +1112,12 @@ img {
   .services__grid {
     grid-template-columns: 1fr 1fr;
     gap: var(--space-48);
+  }
+
+  .services__grid .service-card:last-child {
+    grid-column: span 2;
+    max-width: 480px;
+    margin: 0 auto;
   }
 
   /* Portfolio */
@@ -1219,6 +1254,12 @@ img {
   /* Services */
   .services__grid {
     grid-template-columns: repeat(3, 1fr);
+  }
+
+  .services__grid .service-card:last-child {
+    grid-column: auto;
+    max-width: none;
+    margin: 0;
   }
 
   /* Portfolio (Advanced Layout Back) */

@@ -131,31 +131,29 @@
     background-color: white;
 }
 
-.collection-v2__slider {
-    margin-top: var(--space-48);
-    /* Aligning with the global container margin */
-    padding-left: 1rem; 
-    overflow-x: auto;
-    -ms-overflow-style: none;  /* IE and Edge */
-    scrollbar-width: none;  /* Firefox */
+.collection-v2__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-48);
+    margin-top: var(--space-64);
 }
 
-@media (min-width: 1280px) {
-    .collection-v2__slider {
-        padding-left: calc((100vw - 1280px) / 2 + 1rem);
+@media (min-width: 768px) {
+    .collection-v2__grid {
+        grid-template-columns: repeat(2, 1fr);
     }
 }
 
-.collection-v2__slider::-webkit-scrollbar {
-    display: none;
+@media (min-width: 1024px) {
+    .collection-v2__grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
 }
 
-.collection-v2__track {
-    display: flex;
-    gap: var(--space-32);
-    width: max-content;
-    padding-right: var(--space-64); /* Trailing space for smooth overflow */
-}
+
+
+
+
 
 /* Home V2 Specific: Button-style Links */
 .v2-theme .btn-text {
@@ -188,13 +186,21 @@
 
 .collection-item {
     position: relative;
-    width: 350px;
+    width: 100%;
     aspect-ratio: 4/5;
     background: var(--bg-paper);
-    border-radius: var(--radius);
+    border-radius: 4px; /* Sharper, more editorial corners */
     overflow: hidden;
     cursor: pointer;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+    transition: var(--transition);
 }
+
+.collection-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+}
+
 
 .collection-item img {
     width: 100%;
@@ -205,22 +211,46 @@
 
 .collection-item__overlay {
     position: absolute;
-    bottom: -100%;
-    left: 0;
-    width: 100%;
-    padding: var(--space-32);
-    background: linear-gradient(transparent, rgba(26, 21, 19, 0.9));
+    bottom: var(--space-24);
+    left: var(--space-24);
+    right: var(--space-24);
+    padding: var(--space-24);
+    background: rgba(44, 30, 20, 0.7); /* Deep Espresso with higher opacity for contrast */
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
     color: white;
-    transition: 0.5s ease-out;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 2;
 }
 
+
 .collection-item:hover .collection-item__overlay {
-    bottom: 0;
+    opacity: 1;
+    transform: translateY(0);
 }
 
 .collection-item:hover img {
     transform: scale(1.1);
 }
+
+.collection-item h3 {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    margin-bottom: var(--space-8);
+    color: var(--primary);
+    text-transform: none; /* Keep natural case for serenity */
+}
+
+.collection-item p {
+    font-size: 0.8125rem;
+    opacity: 0.8;
+    line-height: 1.5;
+}
+
 
 /* 4. DETAILED CRAFTS (STAGGERED) */
 /* 4. THE PROCESS NARRATIVE (CENTERED TITLES ONLY) */

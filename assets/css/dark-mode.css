@@ -32,6 +32,11 @@ body.dark-theme .logo {
     color: var(--primary);
 }
 
+body.dark-theme .menu-btn,
+body.dark-theme .menu-btn [data-lucide] {
+    color: var(--text-main) !important;
+}
+
 body.dark-theme .btn-secondary {
     border-color: var(--primary);
     color: var(--primary);

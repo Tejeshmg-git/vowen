@@ -113,6 +113,15 @@
             margin-bottom: var(--space-48);
         }
 
+        .faq-brief h4 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: var(--space-12);
+            text-transform: none;
+        }
+
+
         @media screen and (min-width: 768px) {
             .grid-3col-desktop {
                 grid-template-columns: repeat(3, 1fr);
@@ -130,11 +139,12 @@
             }
 
             .service-card-v3 h3 {
-                min-height: 5.5rem; /* Ensure consistent horizontal alignment for following paragraphs */
+                min-height: 3.5rem; /* Reduced to tighten the gap to the description */
                 display: flex;
-                align-items: flex-start;
-                margin-bottom: var(--space-24);
+                align-items: flex-end; /* Align to the bottom for consistent baseline */
+                margin-bottom: var(--space-12);
             }
+
         }
 
         @media screen and (min-width: 1024px) {
@@ -172,7 +182,18 @@
                 gap: var(--space-32);
             }
         }
+
+        .guarantee-card {
+            text-align: center;
+        }
+
+        .guarantee-card h4 {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin-bottom: var(--space-8);
+        }
     </style>
+
 </head>
 <body>
 
@@ -245,21 +266,24 @@
                     <div class="service-card-v3">
                         <img src="../assets/images/service/Wedding-Invitation-Suites.jpg" alt="Wedding Invitation Suites" class="service-img-v3" style="width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: var(--radius); margin-bottom: var(--space-24);">
                         <span class="service-type-tag">The Signature Collection</span>
-                        <h3 style="font-size: 2rem; margin-bottom: var(--space-16);">Wedding Invitation</h3>
+                        <h3 style="font-size: 2rem;">Wedding Invitation</h3>
+
                         <p style="color: var(--text-soft); font-size: 0.9375rem; line-height: 1.8;">Comprehensive design including main invitation, RSVP, details cards, and custom envelopes with hand-lettered addressing.</p>
                     </div>
                     <!-- Service 2 -->
                     <div class="service-card-v3">
                         <img src="../assets/images/service/Day-of-Details.jpg" alt="Day-of Details" class="service-img-v3" style="width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: var(--radius); margin-bottom: var(--space-24);">
                         <span class="service-type-tag">The Event Edit</span>
-                        <h3 style="font-size: 2rem; margin-bottom: var(--space-16);">Day-of Details</h3>
+                        <h3 style="font-size: 2rem;">Day-of Details</h3>
+
                         <p style="color: var(--text-soft); font-size: 0.9375rem; line-height: 1.8;">Extending the narrative through menus, place cards, seating charts, and signage that mirror your signature calligraphy style.</p>
                     </div>
                     <!-- Service 3 -->
                     <div class="service-card-v3">
                         <img src="../assets/images/service/Private-Commissions.jpg" alt="Private Commissions" class="service-img-v3" style="width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: var(--radius); margin-bottom: var(--space-24);">
                         <span class="service-type-tag">The Legacy Script</span>
-                        <h3 style="font-size: 2rem; margin-bottom: var(--space-16);">Private Commissions</h3>
+                        <h3 style="font-size: 2rem;">Private Commissions</h3>
+
                         <p style="color: var(--text-soft); font-size: 0.9375rem; line-height: 1.8;">Heirloom-quality hand-lettering for marriage vows, poetry, family trees, and bespoke gift certificates on handmade paper.</p>
                     </div>
                 </div>
@@ -372,21 +396,24 @@
                     <p style="color: var(--text-soft); max-width: 600px; margin: 0 auto;">We don't create for the day; we create for the century.</p>
                 </div>
                 <div class="grid grid-3col-desktop">
-                    <div style="text-align: center;">
+                    <div class="guarantee-card">
                         <div style="color: var(--primary); margin-bottom: var(--space-24);"><i data-lucide="shield-check" style="width: 48px; height: 48px;"></i></div>
                         <h4>Acid-Free Composition</h4>
-                        <p style="font-size: 0.875rem; color: var(--text-soft); margin-top: var(--space-16);">All materials are sourced to historical standards, ensuring paper will not yellow or become brittle over decades.</p>
+                        <p style="font-size: 0.875rem; color: var(--text-soft); margin-top: var(--space-16);">All materials are sourced to historical standards, ensuring paper will not yellow or brittle over decades.</p>
                     </div>
-                    <div style="text-align: center;">
+
+                    <div class="guarantee-card">
                         <div style="color: var(--primary); margin-bottom: var(--space-24);"><i data-lucide="sun" style="width: 48px; height: 48px;"></i></div>
                         <h4>Lightfast Pigments</h4>
                         <p style="font-size: 0.875rem; color: var(--text-soft); margin-top: var(--space-16);">Our hand-mixed inks use museum-grade pigments that resist fading even when exposed to natural light.</p>
                     </div>
-                    <div style="text-align: center;">
+
+                    <div class="guarantee-card">
                         <div style="color: var(--primary); margin-bottom: var(--space-24);"><i data-lucide="globe" style="width: 48px; height: 48px;"></i></div>
                         <h4>Global Preservation</h4>
                         <p style="font-size: 0.875rem; color: var(--text-soft); margin-top: var(--space-16);">From humidity-resistant assembly to climate-controlled packaging, your art arrives and stays pristine.</p>
                     </div>
+
                 </div>
             </div>
         </section>

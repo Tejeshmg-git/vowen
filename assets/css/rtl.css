@@ -9,7 +9,7 @@
 }
 
 [dir="rtl"] body {
-    font-family: 'Cormorant Garamond', serif, 'Simplified Arabic'; /* Suggesting a readable fallback if needed */
+    font-family: 'Montserrat', sans-serif; /* Maintain brand typography in RTL */
 }
 
 /* Header & Nav */
