@@ -16,7 +16,8 @@
 
 /* 0. HEADER V2 REFINEMENT */
 .header--v2 {
-    background-color: transparent;
+    background-color: var(--bg-paper);
+    border-bottom: 1px solid var(--glass-border);
     position: fixed; /* Fixed to the top like V1 */
     top: 0;
     left: 0;
@@ -25,19 +26,7 @@
     transition: var(--transition);
 }
 
-.header--v2 .logo, 
-.header--v2 .nav__link,
-.header--v2 .menu-btn [data-lucide],
-.header--v2 .theme-toggle [data-lucide],
-.header--v2 .rtl-toggle [data-lucide] {
-    color: #FAF9F6; /* High contrast bone white for dark background */
-}
-
-.header--v2 .nav__link:hover,
-.header--v2 .theme-toggle:hover [data-lucide],
-.header--v2 .rtl-toggle:hover [data-lucide] {
-    color: var(--primary);
-}
+/* Removed transparent header overrides to maintain solid background visibility */
 
 /* 1. IMMERSIVE HERO (V2) */
 .hero-v2 {
@@ -453,12 +442,23 @@
     text-align: center;
     transition: var(--transition);
     position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.pricing-card-v2 .btn {
+    margin-top: auto;
+    width: 100%;
+    padding: 1rem 1.5rem;
+    font-size: 0.875rem;
+    height: 54px; /* Fixed height for absolute alignment parity */
 }
 
 .pricing-card-v2--featured {
     border-color: var(--primary);
     background-color: #FAF9F6;
-    transform: scale(1.02);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    border-width: 2px;
 }
 
 /* 6. ARTISAN FAQ (V2 ALTERNATIVE) */

@@ -235,7 +235,8 @@
         body.dark-theme.about-page .hero-v2__title,
         body.dark-theme.about-page .story-quote,
         body.dark-theme.about-page .section-title,
-        body.dark-theme.about-page .method-step h3 {
+        body.dark-theme.about-page .method-step h3,
+        body.dark-theme.about-page .team-member h3 {
             color: var(--text-main) !important;
         }
 
@@ -400,15 +401,14 @@
 
                 <!-- Mobile Actions (Hidden on Desktop) -->
                 <div class="nav__mobile-actions">
-                    <div class="nav__toggles" style="margin-bottom: var(--space-24);">
+                    <div class="nav__toggles">
                         <div class="theme-toggle" id="theme-toggle-mobile" title="Toggle Theme">
                             <i data-lucide="moon"></i>
                         </div>
                         <div class="rtl-toggle" id="rtl-toggle-mobile" title="Toggle Direction">
-                            <i data-lucide="languages"></i>
+                            <span class="rtl-text">RTL</span>
                         </div>
                     </div>
-                    <a href="signup.html" class="btn btn-primary">Book a Consult</a>
                 </div>
             </nav>
 
@@ -418,9 +418,8 @@
                         <i data-lucide="moon"></i>
                     </div>
                     <div class="rtl-toggle" id="rtl-toggle" title="Toggle Direction">
-                        <i data-lucide="languages"></i>
+                        <span class="rtl-text">RTL</span>
                     </div>
-                    <a href="signup.html" class="btn btn-primary">Book a Consult</a>
                 </div>
                 <div class="menu-btn" id="nav-toggle">
                     <i data-lucide="menu"></i>
@@ -617,7 +616,7 @@
 
                         <div class="hero__buttons" style="margin-top: var(--space-64);">
                             <a href="services.html" class="btn btn-primary" style="border-radius: 50px;">View Services</a>
-                            <a href="signup.html" class="btn btn-secondary" style="border-color: white; color: white; border-radius: 50px;">Book a Consult</a>
+                            <a href="contact.html" class="btn btn-secondary" style="border-color: white; color: white; border-radius: 50px;">Inquire Now</a>
                         </div>
                     </div>
                     <div class="circle-brand">

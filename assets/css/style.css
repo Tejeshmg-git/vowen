@@ -286,7 +286,7 @@ img {
     transition: var(--transition);
 }
 
-.theme-toggle, .rtl-toggle {
+.theme-toggle {
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -294,8 +294,33 @@ img {
     padding: var(--space-8);
 }
 
-.theme-toggle:hover i, .rtl-toggle:hover i {
+.rtl-toggle {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 10px;
+    border: 2px solid var(--glass-border);
+    border-radius: 4px;
+    transition: var(--transition);
+}
+
+.rtl-text {
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-family: var(--font-body);
+    transition: var(--transition);
+}
+
+.theme-toggle:hover i, .rtl-toggle:hover .rtl-text {
     color: var(--primary);
+    transform: translateY(-2px);
+}
+
+.rtl-toggle:hover {
+    border-color: var(--primary);
     transform: translateY(-2px);
 }
 .header {
@@ -304,9 +329,10 @@ img {
     left: 0;
     width: 100%;
     z-index: 1000;
-    background: transparent;
+    background: var(--bg-paper);
+    border-bottom: 1px solid var(--glass-border);
     transition: var(--transition);
-    padding: var(--space-24) 0;
+    padding: var(--space-16) 0;
 }
 
 .header.scrolled {
@@ -318,14 +344,18 @@ img {
 .header.scrolled .logo,
 .header.scrolled .nav__link,
 .header.scrolled .theme-toggle [data-lucide],
-.header.scrolled .rtl-toggle [data-lucide],
+.header.scrolled .rtl-toggle .rtl-text,
 .header.scrolled .menu-btn [data-lucide] {
     color: #FAF9F6; /* High contrast bone white for dark background */
 }
 
+.header.scrolled .rtl-toggle {
+    border-color: rgba(250, 249, 246, 0.2);
+}
+
 .header.scrolled .nav__link:hover,
 .header.scrolled .theme-toggle:hover [data-lucide],
-.header.scrolled .rtl-toggle:hover [data-lucide] {
+.header.scrolled .rtl-toggle:hover .rtl-text {
     color: var(--primary);
 }
 
@@ -347,11 +377,7 @@ img {
 }
 
 /* Header over Dark Heroes (Non-Scrolled) */
-.header--light-nav:not(.scrolled) .logo,
-.header--light-nav:not(.scrolled) .nav__link:not(.active),
-.header--light-nav:not(.scrolled) [data-lucide] {
-    color: #FAF9F6 !important;
-}
+/* Removed transparent light-nav overrides to maintain solid background visibility */
 
 .header--light-nav:not(.scrolled) .nav__link:hover {
     color: var(--primary) !important;
@@ -496,8 +522,12 @@ img {
         margin-bottom: var(--space-32);
     }
 
-    .nav__toggles [data-lucide] {
+    .nav__toggles [data-lucide],
+    .nav__toggles .rtl-text {
         color: #FAF9F6; /* High contrast bone white for dark menu */
+    }
+
+    .nav__toggles [data-lucide] {
         width: 24px;
         height: 24px;
     }
@@ -723,6 +753,20 @@ img {
 
 
 /* Pricing Card Base */
+.pricing__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-32);
+    align-items: stretch;
+}
+
+@media screen and (min-width: 1024px) {
+    .pricing__grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--space-48);
+    }
+}
+
 .pricing-card {
     padding: var(--space-48);
     background: var(--bg-paper);
@@ -731,12 +775,24 @@ img {
     transition: var(--transition);
     position: relative;
     border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+}
+
+.pricing-card .btn {
+    margin-top: auto;
+    width: 100%;
+    padding: 1rem 1.5rem; /* Consistent balanced padding */
+    font-size: 0.875rem; /* Unified font size */
+    height: 54px; /* Fixed height for absolute alignment parity */
 }
 
 .pricing-card--featured {
     z-index: 1;
     background-color: #FAF9F6;
     border-color: var(--primary);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    border-width: 2px;
 }
 
 .pricing-label {
@@ -1297,7 +1353,8 @@ img {
   }
 
   .pricing-card--featured {
-    transform: scale(1.05);
+    /* Removed scale to ensure absolute button alignment parity */
+    box-shadow: 0 30px 60px rgba(0,0,0,0.15);
   }
 
   /* Footer - Desktop 4-Col (SS-3) */

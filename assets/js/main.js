@@ -103,6 +103,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (currentDirection === 'rtl') {
         document.documentElement.dir = 'rtl';
         rtlStyle.media = 'all';
+        updateRTLText('ltr');
+    } else {
+        updateRTLText('rtl');
     }
 
     rtlToggles.forEach(toggle => {
@@ -112,11 +115,23 @@ document.addEventListener('DOMContentLoaded', () => {
                 document.documentElement.dir = 'ltr';
                 rtlStyle.media = 'none';
                 localStorage.setItem('direction', 'ltr');
+                updateRTLText('rtl');
             } else {
                 document.documentElement.dir = 'rtl';
                 rtlStyle.media = 'all';
                 localStorage.setItem('direction', 'rtl');
+                updateRTLText('ltr');
             }
         });
     });
+
+    function updateRTLText(text) {
+        rtlToggles.forEach(toggle => {
+            if (!toggle) return;
+            const textElement = toggle.querySelector('.rtl-text');
+            if (textElement) {
+                textElement.textContent = text;
+            }
+        });
+    }
 });

@@ -4,12 +4,16 @@
 */
 
 :root {
-    --primary: #C5A059; /* Brighter gold for dark background */
+    --primary: #BFA37E; /* Burnished Champagne (Consistent with V1) */
     --bg-light: #121212; /* Inkwell Black */
     --bg-paper: #1A1A1A; /* Dark Grey cards */
     --text-main: #FAF9F6; /* Bone text */
     --text-soft: #BBBBBB;
-    --glass-border: rgba(197, 160, 89, 0.2);
+    --glass-border: rgba(191, 163, 126, 0.2);
+}
+
+body.dark-theme .rtl-toggle {
+    border-color: var(--glass-border);
 }
 
 body.dark-theme {
@@ -29,7 +33,7 @@ body.dark-theme .header.scrolled {
 }
 
 body.dark-theme .logo {
-    color: var(--primary);
+    color: var(--text-main);
 }
 
 body.dark-theme .menu-btn,
